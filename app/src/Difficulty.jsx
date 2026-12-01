@@ -1,10 +1,8 @@
-// Pastille de difficulté + rappel de l'échelle.
+import { levelOf } from './levels'
+
+// Niveau du joueur (Easy, Medium, Hard, Impossible) à partir de son score de difficulté.
 export default function Difficulty({ value }) {
   if (value === undefined) return null
-  return (
-    <span className="difficulty-wrap">
-      <span className="difficulty">Difficulty {value}/100</span>
-      <span className="difficulty-scale">0 = superstar, 100 = good luck</span>
-    </span>
-  )
+  const [key, label] = levelOf(value)
+  return <span className={`level level-${key}`}>{label}</span>
 }

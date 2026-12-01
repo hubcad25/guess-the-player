@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Card from './Card'
 import Difficulty from './Difficulty'
+import { LEVELS } from './levels'
 import Game from './Game'
 import { decodeChallenge } from './challengeCode'
 
@@ -32,8 +33,9 @@ const storage = {
 
 export function DailyPage({ index }) {
   const [calendar, setCalendar] = useState(null)
+  const [params, setParams] = useSearchParams()
   const day = todayKey()
-  const [done, setDone] = useState(false)
+  const [, refresh] = useState(0)
 
   useEffect(() => {
     fetch('/data/daily.json')
@@ -43,31 +45,47 @@ export function DailyPage({ index }) {
   }, [])
 
   if (!calendar) return <p className="loading">Loading…</p>
-  const playerId = calendar[day]
-  if (!playerId) return <ComingSoon title="Daily">No player scheduled today.</ComingSoon>
+  const players = calendar[day]
+  if (!players) return <ComingSoon title="Daily">No players scheduled today.</ComingSoon>
 
-  const number = Object.keys(calendar).sort().indexOf(day) + 1
   // La clé inclut le joueur : une partie gardée ne s'applique jamais à un autre joueur.
-  const key = `daily:${day}:${playerId}`
-  const difficulty = index.find((p) => p.id === playerId)?.difficulty
+  const keyOf = (level) => `daily:${day}:${players[level]}`
+  const resultOf = (level) => storage.get(keyOf(level))?.result
+  const firstOpen = LEVELS.find(([k]) => !resultOf(k))?.[0] ?? 'easy'
+  const level = players[params.get('level')] ? params.get('level') : firstOpen
+  const number = Object.keys(calendar).sort().indexOf(day) + 1
   const weekday = new Date(`${day}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long' })
+  const allDone = LEVELS.every(([k]) => resultOf(k))
 
   return (
     <>
       <p className="daily-head">
         Daily #{number} · {weekday}
-        <Difficulty value={difficulty} />
       </p>
+      <nav className="level-tabs">
+        {LEVELS.map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            className={`level-tab level-${k}${k === level ? ' active' : ''}`}
+            onClick={() => setParams({ level: k })}
+          >
+            {label}
+            {resultOf(k) && <span className={`tab-result ${resultOf(k)}`}>{resultOf(k) === 'won' ? 'Got it' : 'Missed'}</span>}
+          </button>
+        ))}
+      </nav>
       <Game
+        key={level}
         index={index}
-        playerId={playerId}
-        saved={storage.get(key)}
+        playerId={players[level]}
+        saved={storage.get(keyOf(level))}
         onSave={(s) => {
-          storage.set(key, s)
-          setDone(!!s.result)
+          storage.set(keyOf(level), s)
+          refresh((n) => n + 1)
         }}
       >
-        {(done || storage.get(key)?.result) && <p className="muted daily-next">Next player in {hoursLeft()} h.</p>}
+        {allDone && <p className="muted daily-next">New players in {hoursLeft()} h.</p>}
       </Game>
     </>
   )
