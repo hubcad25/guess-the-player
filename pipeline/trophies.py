@@ -8,6 +8,8 @@ Les photos d'origine sont sur fond noir. Détourage :
 2. Sur une bande étroite autour du fond, transparence progressive selon la luminosité, puis on retire
    le noir mélangé (couleur / alpha) : bord net, sans liseré sombre.
 3. Les petits fragments isolés (poussières, reflets du socle) sont retirés.
+4. L'argent poli reflète le fond noir du studio : on éclaircit les tons sombres des zones peu saturées
+   (métal), sans toucher au bois ni aux couleurs.
 """
 import io
 import json
@@ -26,6 +28,9 @@ DARK = 22  # canal le plus clair <= DARK et relié aux bords : fond
 FLOOR = 10  # sur la bande de bord : sous ce seuil, transparent
 CEIL = 60  # sur la bande de bord : au-dessus, opaque ; entre les deux, progressif
 BAND = 2  # largeur de la bande de bord adoucie (px)
+SILVER_BLACK = 85  # le noir pur du métal devient ce gris (0-255) : l'argent ne reflète plus le studio noir
+SILVER_GAMMA = 0.8  # < 1 : éclaircit aussi un peu les tons moyens
+SILVER_CHROMA = 20  # écart max entre canaux (0-255) pour qu'un pixel soit traité comme du métal gris
 MIN_PART = 0.0002  # fragment opaque plus petit que 0,02 % de l'image (poussière) : retiré
 
 
@@ -55,6 +60,13 @@ def cutout(data):
     sizes = ndimage.sum_labels(np.ones_like(alpha), parts, range(1, n + 1))
     keep = np.isin(parts, 1 + np.flatnonzero(sizes >= MIN_PART * alpha.size))
     alpha = np.where(ndimage.binary_dilation(keep, iterations=2), alpha, 0)
+
+    # 4. Éclaircir le métal : gamma sur les pixels gris, fondu progressif vers les pixels colorés
+    hi, lo = rgb.max(axis=2), rgb.min(axis=2)
+    # Écart absolu entre canaux : la saturation relative est trop bruitée dans les tons très sombres.
+    metal = np.clip((SILVER_CHROMA - (hi - lo)) / SILVER_CHROMA, 0, 1)[..., None]
+    lifted = SILVER_BLACK + (255 - SILVER_BLACK) * (rgb / 255) ** SILVER_GAMMA
+    rgb = rgb * (1 - metal) + lifted * metal
 
     out = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA")
     out = out.crop(out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
