@@ -900,21 +900,19 @@ button.link:hover {
   padding: 2px 8px;
 }
 
-/* Écran étroit : le panneau devient une barre fixée en bas */
+/* Écran étroit : le panneau devient une barre collée au bas de l'écran.
+   « sticky » plutôt que « fixed » : en bas de page, la barre se pose juste sous la carte, sans vide. */
 @media (max-width: 900px) {
-  main {
-    padding-bottom: 200px;
-  }
   .layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   .panel {
-    position: fixed;
+    position: sticky;
     top: auto;
     bottom: 0;
-    left: 0;
-    right: 0;
     z-index: 20;
+    margin: 0 -16px;
     border-width: 2px 0 0;
     padding: 12px 16px;
   }
@@ -923,6 +921,10 @@ button.link:hover {
   }
   .panel label {
     display: none;
+  }
+  .layout.done .panel {
+    margin: 0 0 16px;
+    border-width: 2px;
   }
   .suggestions {
     top: auto;

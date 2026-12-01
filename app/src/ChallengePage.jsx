@@ -41,8 +41,21 @@ export default function ChallengePage({ index }) {
 
   const link = picked && `${location.origin}/c/${encodeChallenge(picked.id, hiddenFields)}`
 
+  // L'API presse-papier n'existe qu'en HTTPS (ou localhost) : repli sur l'ancienne méthode sinon.
   const copy = async () => {
-    await navigator.clipboard.writeText(link)
+    try {
+      await navigator.clipboard.writeText(link)
+    } catch {
+      const field = document.createElement('textarea')
+      field.value = link
+      field.setAttribute('readonly', '')
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.appendChild(field)
+      field.select()
+      document.execCommand('copy')
+      field.remove()
+    }
     setCopied(true)
   }
 
