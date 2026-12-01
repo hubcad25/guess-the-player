@@ -68,8 +68,11 @@
 ## App (hors pipeline)
 - Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
 - Aucune règle de difficulté figée dans les données.
-- **Challenge entre amis** : chercher un joueur, puis partager un lien qui ouvre sa fiche à deviner.
-  - Fait : « Challenge a friend » ouvre un choix des champs que l'ami verra déjà débloqués, puis copie `?p=<id>&open=<champs>`. Reste : la recherche d'un joueur précis.
+- **Challenge entre amis** : flux principal = on pense à un joueur (« ah oui, lui ! »), on le cherche par son nom, puis on l'envoie à un ami.
+  1. Page/mode « Create a challenge » : recherche par nom dans l'index (homonymes distingués par position et années).
+  2. Aperçu de sa fiche + choix des champs que l'ami verra déjà débloqués.
+  3. Copie du lien `?p=<id>&open=<champs>`.
+  - Fait : étapes 2-3, mais seulement pour le joueur en cours de partie. Reste : l'étape 1 (recherche), qui devient le point d'entrée.
 - **Bio masquée par défaut** : position, tir, taille, poids, naissance, repêchage. Chaque champ se débloque pendant la partie ; le nombre de déblocages s'affiche au score.
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
 
