@@ -102,7 +102,7 @@
   - Notoriété = 0,5 × vues réelles + 0,5 × vues prédites ; 0,15 / 0,85 si l'article est un homonyme (titre « Nom_(ice_hockey,_born_…) », vues gonflées par l'autre) ; prédiction seule sans article. Difficulté = 100 × (1 − r³), r = rang centile de la notoriété parmi les 8 823 joueurs : la majorité est poussée vers 100, seuls les joueurs vraiment connus ont un score bas (actif de 5 matchs ≈ 75).
   - Pourquoi pas une FA : 2 facteurs (volume : vues/matchs/production ; prestige : trophées/Temple/Top 100), et un seul facteur dégénère (cas de Heywood sur la production, r = 0,95 avec les matchs).
   - Récence : log(1 + années) choisi (R² 0,602, racine 0,608, linéaire 0,565).
-- **UI** : « Difficulty N/100 » + une courte phrase d'échelle (« 0 is a household name, 100 is a deep cut »), en-tête du Daily et page Challenge.
+- **UI** : « Difficulty N/100 » + une courte phrase d'échelle (« 0 = superstar, 100 = good luck »), en-tête du Daily et page Challenge.
 - **Couche perso : familiarité (V1.5, profil)** : un joueur passé par une équipe suivie pendant des saisons suivies devient plus facile, pondéré par les matchs joués avec cette équipe à ces années-là.
 - **Usage** :
   - Daily : choisi sur la notoriété seule (scores comparables entre joueurs) ; difficulté croissante dans la semaine (lundi facile → dimanche difficile).
