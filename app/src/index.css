@@ -27,7 +27,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 15.5px;
 }
 
 main {
@@ -68,7 +68,7 @@ main {
 .site-head nav a {
   font-family: var(--cond);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink);
@@ -96,7 +96,7 @@ main {
 
 .header-search input {
   width: 100%;
-  font-size: 14px;
+  font-size: 15.5px;
   padding: 6px 10px;
 }
 
@@ -105,7 +105,7 @@ main {
   margin-top: 16px;
   font-family: var(--cond);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 8px 18px;
@@ -124,7 +124,7 @@ main {
   margin: 0 auto;
   padding: 16px 16px 32px;
   border-top: 1px solid var(--rule);
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ink-soft);
 }
 
@@ -157,7 +157,7 @@ main {
   display: block;
   font-family: var(--cond);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 17.5px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 18px 0 6px;
@@ -180,7 +180,7 @@ main {
 }
 
 .challenge-page .row input {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .loading {
@@ -229,7 +229,7 @@ main {
 }
 
 .small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
@@ -274,14 +274,14 @@ main {
 .stats {
   border-collapse: collapse;
   width: 100%;
-  font-size: 12.5px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .stats th {
   font-family: var(--cond);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15.5px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-align: right;
@@ -366,7 +366,7 @@ main {
   background: var(--ink);
   color: var(--card);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   padding: 4px 8px;
   pointer-events: none;
@@ -388,7 +388,7 @@ main {
   display: inline-block;
   min-width: 56px;
   padding: 1px 6px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--card);
   background: var(--lg, var(--lg-other));
@@ -413,7 +413,7 @@ main {
 .stats tr.cup td {
   color: var(--ink-soft);
   font-style: italic;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* Joueur échangé : saison écrite une fois, ligne de total discrète */
@@ -429,7 +429,7 @@ main {
 }
 
 .stats tr.subtotal .team-cell {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .stats tfoot td {
@@ -442,7 +442,7 @@ main {
   font-family: var(--cond);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 14px;
+  font-size: 15.5px;
 }
 
 /* Identité (après la révélation) */
@@ -471,7 +471,7 @@ main {
   color: var(--accent);
   font-family: var(--cond);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 17.5px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -492,7 +492,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 18px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .awards li {
@@ -509,7 +509,7 @@ main {
 button.unlock {
   font-family: var(--mono);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 13px;
   text-transform: none;
   letter-spacing: 0;
   padding: 1px 8px;
@@ -547,7 +547,7 @@ button.unlock:hover {
   border-top: 1px dotted var(--rule);
   font-family: var(--mono);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14.5px;
   text-transform: none;
   letter-spacing: 0;
   padding: 7px 10px;
@@ -563,7 +563,7 @@ button.unlock:hover {
 .meta {
   font-family: var(--mono);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 13px;
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink-soft);
@@ -596,7 +596,7 @@ button.unlock:hover {
   display: block;
   font-family: var(--mono);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14.5px;
   text-transform: none;
   color: var(--ink-soft);
   margin-top: 2px;
@@ -673,7 +673,7 @@ input {
   flex: 1;
   min-width: 0;
   font: inherit;
-  font-size: 16px;
+  font-size: 17.5px;
   padding: 10px 12px;
   border: 2px solid var(--ink);
   background: var(--card);
@@ -689,7 +689,7 @@ input:focus {
 button {
   font-family: var(--cond);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 8px 18px;
@@ -722,7 +722,7 @@ button.link {
   color: var(--ink-soft);
   font-family: var(--mono);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14.5px;
   text-transform: none;
   letter-spacing: 0;
   text-decoration: underline;
