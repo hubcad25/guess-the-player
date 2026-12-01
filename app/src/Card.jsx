@@ -89,7 +89,7 @@ export default function Card({ player, revealed, hidden, onUnlock }) {
           </header>
         )}
         <Bio player={player} hidden={hidden} revealed={revealed} onUnlock={onUnlock} />
-        <StatsTable player={player} revealed={revealed} />
+        <StatsTable player={player} />
       </div>
     </div>
   )

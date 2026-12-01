@@ -109,7 +109,7 @@
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.
-- Logo de l'équipe à l'époque devant chaque saison LNH. Après la révélation : trophées (images) sur la ligne de leur saison et dans l'en-tête.
+- Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
 
 ## Ordre de réalisation
 1. **Scrape échantillon** : ~50 joueurs variés (vedette, obscur, gardien, ancien, actif) pour valider le format des fiches et de l'index.

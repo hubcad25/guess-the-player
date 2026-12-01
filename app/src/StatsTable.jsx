@@ -40,7 +40,7 @@ function trophiesByRow(rows, awards) {
   return byRow
 }
 
-export default function StatsTable({ player, revealed }) {
+export default function StatsTable({ player }) {
   const { logos, trophies } = useAssets()
   const goalie = player.position === 'G'
   const regCols = goalie ? GOALIE : [...SKATER, ...SKATER_EXTRA]
@@ -48,7 +48,7 @@ export default function StatsTable({ player, revealed }) {
   const rows = seasonRows(player.seasons)
   const sumKeys = goalie ? ['gamesPlayed', 'wins', 'losses', 'shutouts'] : ['gamesPlayed', 'goals', 'assists', 'points', 'pim', 'plusMinus']
   const totals = nhlTotals(rows, sumKeys)
-  const rowTrophies = revealed ? trophiesByRow(rows, player.awards) : new Map()
+  const rowTrophies = trophiesByRow(rows, player.awards)
 
   return (
     <div className="table-wrap">
