@@ -1,0 +1,252 @@
+[
+ {
+  "id": 8475167,
+  "name": "Victor Hedman",
+  "tag": "A-star"
+ },
+ {
+  "id": 8473994,
+  "name": "Jamie Benn",
+  "tag": "A-star"
+ },
+ {
+  "id": 8484152,
+  "name": "Luca Cagnoni",
+  "tag": "A-obscur"
+ },
+ {
+  "id": 8485554,
+  "name": "Dillon Boucher",
+  "tag": "A-obscur"
+ },
+ {
+  "id": 8481827,
+  "name": "Ben McCartney",
+  "tag": "A-obscur"
+ },
+ {
+  "id": 8475791,
+  "name": "Taylor Hall",
+  "tag": "A-F"
+ },
+ {
+  "id": 8484142,
+  "name": "Denver Barkey",
+  "tag": "A-F"
+ },
+ {
+  "id": 8481024,
+  "name": "Linus Karlsson",
+  "tag": "A-F"
+ },
+ {
+  "id": 8476389,
+  "name": "Vincent Trocheck",
+  "tag": "A-F"
+ },
+ {
+  "id": 8478975,
+  "name": "Mason Marchment",
+  "tag": "A-F"
+ },
+ {
+  "id": 8481577,
+  "name": "Philip Tomasino",
+  "tag": "A-F"
+ },
+ {
+  "id": 8475692,
+  "name": "Mats Zuccarello",
+  "tag": "A-F"
+ },
+ {
+  "id": 8480813,
+  "name": "Joseph Veleno",
+  "tag": "A-F"
+ },
+ {
+  "id": 8477497,
+  "name": "Sean Monahan",
+  "tag": "A-F"
+ },
+ {
+  "id": 8474590,
+  "name": "John Carlson",
+  "tag": "A-D"
+ },
+ {
+  "id": 8475690,
+  "name": "Chris Tanev",
+  "tag": "A-D"
+ },
+ {
+  "id": 8479345,
+  "name": "Jakob Chychrun",
+  "tag": "A-D"
+ },
+ {
+  "id": 8478970,
+  "name": "Jalen Chatfield",
+  "tag": "A-D"
+ },
+ {
+  "id": 8475218,
+  "name": "Mattias Ekholm",
+  "tag": "A-D"
+ },
+ {
+  "id": 8477369,
+  "name": "Carson Soucy",
+  "tag": "A-D"
+ },
+ {
+  "id": 8475718,
+  "name": "Justin Holl",
+  "tag": "A-D"
+ },
+ {
+  "id": 8483532,
+  "name": "Clay Stevenson",
+  "tag": "A-G"
+ },
+ {
+  "id": 8481611,
+  "name": "Pyotr Kochetkov",
+  "tag": "A-G"
+ },
+ {
+  "id": 8475717,
+  "name": "Calvin Pickard",
+  "tag": "A-G"
+ },
+ {
+  "id": 8483575,
+  "name": "Matt Murray",
+  "tag": "A-G"
+ },
+ {
+  "id": 8444971,
+  "name": "George Armstrong",
+  "tag": "R-<1967-star"
+ },
+ {
+  "id": 8445232,
+  "name": "Peter Bakovic",
+  "tag": "R-<1967-obscur"
+ },
+ {
+  "id": 8444987,
+  "name": "Larry Aurie",
+  "tag": "R-<1967-F"
+ },
+ {
+  "id": 8445659,
+  "name": "Philippe Bozon",
+  "tag": "R-<1967-F"
+ },
+ {
+  "id": 8444970,
+  "name": "Bob Armstrong",
+  "tag": "R-<1967-D"
+ },
+ {
+  "id": 8445458,
+  "name": "Allan Bester",
+  "tag": "R-<1967-G"
+ },
+ {
+  "id": 8446208,
+  "name": "Russ Courtnall",
+  "tag": "R-67-90-star"
+ },
+ {
+  "id": 8458563,
+  "name": "Dmitri Filimonov",
+  "tag": "R-67-90-obscur"
+ },
+ {
+  "id": 8447020,
+  "name": "Dick Irvin",
+  "tag": "R-67-90-F"
+ },
+ {
+  "id": 8448167,
+  "name": "Bud Poile",
+  "tag": "R-67-90-F"
+ },
+ {
+  "id": 8449436,
+  "name": "Jack McIlhargey",
+  "tag": "R-67-90-D"
+ },
+ {
+  "id": 8450065,
+  "name": "Bob Perreault",
+  "tag": "R-67-90-G"
+ },
+ {
+  "id": 8462036,
+  "name": "Daymond Langkow",
+  "tag": "R-90-10-star"
+ },
+ {
+  "id": 8469539,
+  "name": "Owen Fussey",
+  "tag": "R-90-10-obscur"
+ },
+ {
+  "id": 8466210,
+  "name": "Ville Nieminen",
+  "tag": "R-90-10-F"
+ },
+ {
+  "id": 8462209,
+  "name": "P.J. Axelsson",
+  "tag": "R-90-10-F"
+ },
+ {
+  "id": 8467345,
+  "name": "Mathieu Biron",
+  "tag": "R-90-10-D"
+ },
+ {
+  "id": 8469619,
+  "name": "Dennis Seidenberg",
+  "tag": "R-90-10-D"
+ },
+ {
+  "id": 8462120,
+  "name": "Sebastien Charpentier",
+  "tag": "R-90-10-G"
+ },
+ {
+  "id": 8475765,
+  "name": "Vladimir Tarasenko",
+  "tag": "R->2010-star"
+ },
+ {
+  "id": 8482873,
+  "name": "Topias Vilen",
+  "tag": "R->2010-obscur"
+ },
+ {
+  "id": 8471681,
+  "name": "Jack Skille",
+  "tag": "R->2010-F"
+ },
+ {
+  "id": 8471676,
+  "name": "Bobby Ryan",
+  "tag": "R->2010-F"
+ },
+ {
+  "id": 8474618,
+  "name": "Marco Scandella",
+  "tag": "R->2010-D"
+ },
+ {
+  "id": 8477914,
+  "name": "Roman Will",
+  "tag": "R->2010-G"
+ }
+]

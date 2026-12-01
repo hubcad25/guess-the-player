@@ -1,0 +1,82 @@
+# SPEC — Guess Hockey Player
+
+## Concept
+- Afficher la carrière d'un joueur (saisons, ligues, équipes, stats) sans son nom.
+- Le joueur devine qui c'est.
+- Stack : web simple, HTML/JS/React.
+
+## Source de données
+- API LNH non officielle (`api-web.nhle.com`, `api.nhle.com/stats/rest`).
+- Couverture : seulement les joueurs avec ≥ 1 match LNH (~7 897 patineurs + ~901 gardiens, depuis 1917).
+- Les fiches incluent tout le parcours : junior, AHL, NCAA, Europe, KHL, international.
+- Limite : seuls les trophées LNH (pas de trophées junior ni de matchs des étoiles).
+- Rate limit non publié, mais des 429 ont déjà été observés.
+
+## Pipeline
+1. **Liste** : récupérer tous les IDs via `stats/rest/en/{skater,goalie}/summary?isAggregate=true`.
+2. **Fiches** : scrape de `/v1/player/{id}/landing` pour chaque ID.
+   - Lent : ~1 req/s, max 2-3 en parallèle, attente et nouvel essai sur 429.
+   - Reprend là où il s'est arrêté s'il est interrompu.
+   - Pas de contournement (rotation d'IP, proxys).
+3. **Index** : construit à partir des fiches (voir « Index — champs »).
+   - **Normalisation des ligues** : l'API utilise des noms incohérents (ex. `Czechia` / `CzRep` / `Czech-2`, `KHL` / `Rus-KHL`).
+   - Une table de correspondance (`leagueAbbrev` brut → ligue normalisée) est appliquée lors de la construction de l'index.
+   - Les fiches gardent le nom brut ; l'index utilise le nom normalisé pour les filtres.
+4. **Mise à jour** : quotidienne, toute l'année, via GitHub Action.
+   - Re-scrape seulement les joueurs `isActive = true`.
+
+## Stockage
+- Branche git `data` séparée, réécrite à chaque mise à jour, sans historique.
+- Fichiers JSON statiques : `index.json` + un fichier par joueur.
+- Aucun appel à l'API depuis l'app : l'app lit seulement ces JSON.
+
+## Fiche joueur — champs
+- **Identité** : ID, prénom, nom, numéro, position, tir/attrape.
+- **Naissance** : date, ville, province/état, pays.
+- **Physique** : taille (cm, po), poids (kg, lb).
+- **Carrière** : repêchage (année, équipe, ronde, rang), trophées (par saison), `inHHOF`, `inTop100AllTime`, `isActive`.
+- **Saisons** (régulière + séries) : saison, ligue, équipe, MJ, B, A, PTS, +/-, PUN.
+  - Gardiens : leurs stats propres.
+- **Photo** : URL `headshot`, affichée seulement à la révélation.
+
+## Index — champs
+- Sert à : filtrer pour les modes de jeu, autocomplétion des réponses, recherche pour les challenges.
+- Chargé au démarrage de l'app (~2 Mo brut, ~400 Ko gzip).
+- **Pour deviner** : ID, nom complet.
+- **Filtres de carrière** : position, `isActive`, première/dernière saison, MJ LNH, points LNH (victoires pour les gardiens).
+- **Filtres de parcours** : pays de naissance, équipes LNH, ligues jouées, année/ronde de repêchage.
+- **Filtres de prestige** : HOF, Top 100, nombre de trophées.
+
+## Design UI
+- Principe : tableau dense une ligne par saison (esprit hockeydb) sur un endos de carte O-Pee-Chee. Pas une copie de hockeydb.
+- **Couleurs** : fond carton crème, encre bleu marine, un seul accent rouge brique. Pas de liens bleus ni d'en-têtes gris.
+- **Typo** : condensée pour les titres (ex. Barlow Condensed), monospace pour les stats (ex. IBM Plex Mono).
+- **Mise en page** : cadre de carte, bloc bio en haut (taille, poids, tir, repêchage, naissance). Saisons LNH en gras, autres ligues en encre plus pâle.
+- **Révélation** : la carte se retourne et montre la photo, le nom et les trophées.
+- À éviter : dégradés, emojis, cartes arrondies avec ombre, Inter partout.
+
+## Publicité (Google AdSense)
+- Petites pubs, placées hors de la carte pour ne pas gêner le jeu.
+- Exige un domaine à soi (un sous-domaine `github.io` est généralement refusé).
+- Exige une page de politique de confidentialité et une bannière de consentement aux cookies (Loi 25 au Québec, Google exige un CMP certifié pour les visiteurs UE/UK).
+- AdSense peut refuser un site avec peu de contenu textuel.
+- **Risque** : les données et photos viennent de la LNH ; les monétiser peut poser un problème de droits.
+
+## App (hors pipeline)
+- Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
+- Aucune règle de difficulté figée dans les données.
+- **Challenge entre amis** : chercher un joueur, puis partager un lien qui ouvre sa fiche à deviner.
+- Plus tard : afficher les trophées sur leur saison.
+
+## Ordre de réalisation
+1. **Scrape échantillon** : ~50 joueurs variés (vedette, obscur, gardien, ancien, actif) pour valider le format des fiches et de l'index.
+2. **UI de base** : afficher une fiche à deviner + la révélation, sur l'échantillon.
+3. **Scrape complet** : ~2 h 30, tourne en arrière-plan pendant le travail sur l'UI.
+4. **Modes de jeu et difficulté** : réglés sur les vraies données.
+5. **Mise à jour quotidienne et branche `data`** : en dernier, quand le reste est stable.
+
+## Questions ouvertes
+- Pubs : nom de domaine, et vérifier les conditions d'utilisation de la LNH (données et photos) avant de monétiser.
+- Table de normalisation des ligues : à construire après le scrape complet (liste de toutes les valeurs brutes).
+- Lien de challenge : ID visible ou encodé (anti-spoil léger) ?
+- Modes de jeu et niveaux de difficulté.

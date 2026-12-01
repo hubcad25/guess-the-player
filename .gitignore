@@ -1,0 +1,6 @@
+# Données générées : publiées sur la branche `data`, pas sur main
+data/
+
+__pycache__/
+*.pyc
+.DS_Store
