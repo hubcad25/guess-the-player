@@ -14,6 +14,8 @@
   --lg-europe: #276a7c;
   --lg-chl: #a0521d;
   --lg-ncaa: #5d4784;
+  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 * {
