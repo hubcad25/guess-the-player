@@ -23,7 +23,7 @@ function HeaderSearch({ index }) {
 
 export default function App() {
   const [index, setIndex] = useState(null)
-  const [assets, setAssets] = useState({ logos: {}, trophies: {} })
+  const [assets, setAssets] = useState({ logos: {}, trophies: {}, leagues: {} })
 
   useEffect(() => {
     fetch('/data/index.json')

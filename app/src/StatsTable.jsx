@@ -29,8 +29,6 @@ function Cells({ stats, cols }) {
   ))
 }
 
-const FAMILY_LABEL = (r) => FAMILIES[leagueFamily(r.league, r.season)]
-
 // Trophées par ligne : sur la dernière ligne LNH (ou le total LNH) de la saison où ils ont été gagnés.
 function trophiesByRow(lines, awards) {
   const lastNhl = new Map()
@@ -45,7 +43,8 @@ function trophiesByRow(lines, awards) {
 }
 
 export default function StatsTable({ player }) {
-  const { logos } = useAssets()
+  const { logos, leagues } = useAssets()
+  const family = (r) => leagueFamily(leagues, r.league, r.season)
   const goalie = player.position === 'G'
   const regCols = goalie ? GOALIE : [...SKATER, ...SKATER_EXTRA]
   const poCols = goalie ? GOALIE : SKATER
@@ -108,7 +107,7 @@ export default function StatsTable({ player }) {
               </td>
               <td className="left">
                 {kind === 'row' && (
-                  <span className={`league lg-${leagueFamily(r.league, r.season)}`} title={FAMILY_LABEL(r)}>
+                  <span className={`league lg-${family(r)}`} title={FAMILIES[family(r)]}>
                     {r.league}
                   </span>
                 )}

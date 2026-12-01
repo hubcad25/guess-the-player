@@ -7,16 +7,13 @@
   --rule: #b9ab88;
   --accent: #a3392b;
   --row-alt: #ece2c9;
-  /* Familles de ligues */
+  /* Familles de ligues : couleurs distinctes pour les niveaux mis de l'avant, le reste pâle */
   --lg-nhl: var(--ink);
-  --lg-major: #7b5a1e;
-  --lg-minor: #3d6a4c;
-  --lg-junior: #a0521d;
-  --lg-college: #5d4784;
+  --lg-major: #8c2f39;
+  --lg-ahl: #3d6a4c;
   --lg-europe: #276a7c;
-  --lg-other: #7d7868;
-  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --lg-chl: #a0521d;
+  --lg-ncaa: #5d4784;
 }
 
 * {
@@ -397,11 +394,18 @@ main {
 
 .lg-nhl { --lg: var(--lg-nhl); }
 .lg-major { --lg: var(--lg-major); }
-.lg-minor { --lg: var(--lg-minor); }
-.lg-junior { --lg: var(--lg-junior); }
-.lg-college { --lg: var(--lg-college); }
+.lg-ahl { --lg: var(--lg-ahl); }
 .lg-europe { --lg: var(--lg-europe); }
-.lg-other { --lg: var(--lg-other); }
+.lg-chl { --lg: var(--lg-chl); }
+.lg-ncaa { --lg: var(--lg-ncaa); }
+
+/* Le reste : pas mis de l'avant */
+.league.lg-other {
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 400;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
 
 /* Coupe Memorial : séries supplémentaires sous la saison junior */
 .stats tr.cup td {

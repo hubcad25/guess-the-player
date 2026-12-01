@@ -1,0 +1,85 @@
+raw,from,to,family,name
+NHL,,,nhl,NHL
+WHA,,,major,WHA
+KHL,,,major,KHL
+Rus-KHL,,,major,KHL
+NHA,,,major,NHA
+PCHA,,,major,PCHA
+WCHL,,1926,major,WCHL
+WCHL,1967,1978,chl,WHL
+WCHL,1993,,other,WCHL
+WHL,,1974,other,WHL (pro)
+WHL,1975,,chl,WHL
+WCJHL,,,chl,WCJHL
+OHL,,,chl,OHL
+OMJHL,,,chl,OHL
+OHA-Jr.,,,chl,OHL
+QMJHL,,,chl,QMJHL
+QJHL,,1969,chl,QJHL
+M-Cup,,,chl,Memorial Cup
+Memorial Cup,,,chl,Memorial Cup
+AHL,,,ahl,AHL
+IAHL,,,ahl,AHL
+NCAA,,,ncaa,NCAA
+WCHA,,,ncaa,NCAA
+CCHA,,,ncaa,NCAA
+ECAC,,,ncaa,NCAA
+H-East,,,ncaa,NCAA
+Hockey East,,,ncaa,NCAA
+Big Ten,,,ncaa,NCAA
+NCHC,,,ncaa,NCAA
+CHA,,,ncaa,NCAA
+Atlantic,,,ncaa,NCAA
+AHA,2024,,ncaa,NCAA
+SHL,,,europe,SHL
+Sweden,,,europe,SHL
+Sweden-2,,,europe,HockeyAllsvenskan
+HockeyAllsvenskan,,,europe,HockeyAllsvenskan
+Allsvenskan,,,europe,HockeyAllsvenskan
+Liiga,,,europe,Liiga
+Finland,,,europe,Liiga
+Finland-2,,,europe,Mestis
+Mestis,,,europe,Mestis
+DEL,,,europe,DEL
+Germany,,,europe,DEL
+W.German,,,europe,DEL
+DEL2,,,europe,DEL2
+Germany2,,,europe,DEL2
+German-2,,,europe,DEL2
+W.Ger-2,,,europe,DEL2
+NL,,,europe,National League
+NLA,,,europe,National League
+Swiss,,,europe,National League
+SL,,,europe,Swiss League
+NLB,,,europe,Swiss League
+Swiss-2,,,europe,Swiss League
+Czechia,,,europe,Czech Extraliga
+CzRep,,,europe,Czech Extraliga
+Czech,,,europe,Czech Extraliga
+Czechia2,,,europe,Czech 1. liga
+CzRep-2,,,europe,Czech 1. liga
+Czech2,,,europe,Czech 1. liga
+Czech-2,,,europe,Czech 1. liga
+Slovakia,,,europe,Slovak Extraliga
+Russia,,,europe,Russian Superleague
+USSR,,,europe,Soviet League
+Soviet,,,europe,Soviet League
+VHL,,,europe,VHL
+Russia-2,,,europe,VHL
+Russia2,,,europe,VHL
+Austria,,,europe,ICEHL
+EBEL,,,europe,ICEHL
+ICEHL,,,europe,ICEHL
+Alpenliga,,,europe,Alpenliga
+Italy,,,europe,Italy
+France,,,europe,Ligue Magnus
+Ligue Magnus,,,europe,Ligue Magnus
+Norway,,,europe,Norway
+Denmark,,,europe,Denmark
+Britain,,,europe,UK
+EIHL,,,europe,EIHL
+Belarus,,,europe,Belarus
+Latvia,,,europe,Latvia
+EuroHL,,,europe,European Hockey League
+Champions HL,,,europe,Champions Hockey League
+Spengler Cup,,,europe,Spengler Cup

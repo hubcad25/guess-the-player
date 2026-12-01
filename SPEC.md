@@ -24,8 +24,9 @@
    - Pas de contournement (rotation d'IP, proxys).
 3. **Index** : construit à partir des fiches (voir « Index — champs »).
    - **Normalisation des ligues** : l'API utilise des noms incohérents (ex. `Czechia` / `CzRep` / `Czech-2`, `KHL` / `Rus-KHL`).
-   - Une table de correspondance (`leagueAbbrev` brut → ligue normalisée) est appliquée lors de la construction de l'index.
-   - Les fiches gardent le nom brut ; l'index utilise le nom normalisé pour les filtres.
+   - Table `pipeline/leagues.csv` : sigle brut, années (pour les sigles ambigus : WHL pro avant 1975 / junior après, WCHL…), famille, nom normalisé. ~85 sigles principaux classés ; les autres (~1 300, surtout junior/amateur) → famille `other`, nom brut.
+   - `build_index.py` l'applique (champs `leagues` normalisés et `families` de l'index) et la publie en `data/leagues.json` pour l'app.
+   - Les fiches gardent le nom brut.
 4. **Mise à jour** : quotidienne, toute l'année, via GitHub Action.
    - Re-scrape seulement les joueurs `isActive = true`.
 
@@ -115,7 +116,7 @@
 - **Échanges en cours de saison** : saison écrite une seule fois pour les équipes de la même saison et ligue, puis une ligne discrète « N teams total ».
   - Gardiens : la moyenne et le % d'arrêts du total exigent buts accordés, tirs reçus et temps de jeu par équipe (`goalsAgainst`, `shotsAgainst`, `timeOnIce`), maintenant gardés par `scrape.py`. **À faire après le scrape complet : re-scraper les ~900 gardiens** (`--force`, ~15 min).
 - **Coupe Memorial** : pas une ligne à part ; ligne « Memorial Cup » (séries seulement) sous la saison junior de la même équipe.
-- **Familles de ligues** (pastille pleine de la couleur du niveau, sans légende : le libellé apparaît au survol) : NHL, Major pro (WHA, NHA, PCHA), Minor pro, Major junior, College, Europe, Junior / amateur. Première version par règles dans `app/src/leagues.js` (sigles ambigus selon l'époque : WHL, WCHL, NAHL, AHA) ; à remplacer par la table de normalisation.
+- **Familles de ligues** (pastille pleine, sans légende ; libellé au survol) : NHL (marine) > Major pro WHA/KHL + anciennes majeures (bordeaux) > AHL (vert) > pro européennes, toutes divisions (bleu-vert) > junior majeur canadien CHL (orange brûlé) = NCAA (prune) > le reste (contour pâle, pas mis de l'avant). Source : `pipeline/leagues.csv`.
 - Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
 
 ## Profil joueur (à venir)
@@ -140,5 +141,4 @@
 
 ## Questions ouvertes
 - Pubs : nom de domaine, et vérifier les conditions d'utilisation de la LNH (données et photos) avant de monétiser.
-- Table de normalisation des ligues : à construire après le scrape complet (liste de toutes les valeurs brutes).
 - Poids exacts du score de difficulté (notoriété / carrière / récence).
