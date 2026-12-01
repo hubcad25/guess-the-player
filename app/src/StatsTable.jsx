@@ -29,6 +29,8 @@ function Cells({ stats, cols }) {
   ))
 }
 
+const FAMILY_LABEL = (r) => FAMILIES[leagueFamily(r.league, r.season)]
+
 // Trophées par ligne : sur la dernière ligne LNH (ou le total LNH) de la saison où ils ont été gagnés.
 function trophiesByRow(lines, awards) {
   const lastNhl = new Map()
@@ -52,7 +54,6 @@ export default function StatsTable({ player }) {
   const totals = nhlTotals(rows, sumKeys)
   const lines = displayRows(rows, sumKeys)
   const rowTrophies = trophiesByRow(lines, player.awards)
-  const families = Object.keys(FAMILIES).filter((f) => rows.some((r) => leagueFamily(r.league, r.season) === f))
 
   return (
     <div className="table-wrap">
@@ -79,7 +80,7 @@ export default function StatsTable({ player }) {
           {lines.map(({ kind, row: r, first, multi, span }, i) => (
             <tr
               key={i}
-              className={[r.league === 'NHL' ? 'nhl' : 'other', kind === 'total' && 'subtotal', multi && 'traded']
+              className={[r.league === 'NHL' ? 'nhl' : 'other', kind === 'total' && 'subtotal']
                 .filter(Boolean)
                 .join(' ')}
             >
@@ -106,7 +107,11 @@ export default function StatsTable({ player }) {
                 </span>
               </td>
               <td className="left">
-                {kind === 'row' && <span className={`league lg-${leagueFamily(r.league, r.season)}`}>{r.league}</span>}
+                {kind === 'row' && (
+                  <span className={`league lg-${leagueFamily(r.league, r.season)}`} title={FAMILY_LABEL(r)}>
+                    {r.league}
+                  </span>
+                )}
               </td>
               <Cells stats={r.regular} cols={regCols} />
               {poCols.map(([k, , digits], j) => (
@@ -133,13 +138,6 @@ export default function StatsTable({ player }) {
           </tfoot>
         )}
       </table>
-      <ul className="legend">
-        {families.map((f) => (
-          <li key={f} className={`league lg-${f}`}>
-            {FAMILIES[f]}
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

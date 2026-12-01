@@ -89,7 +89,7 @@ export function displayRows(rows, keys) {
           row: {
             season,
             league,
-            team: `Total · ${group.length} teams`,
+            team: `${group.length} teams total`,
             regular: sumStats(group.map((r) => r.regular).filter(Boolean), keys),
             playoffs: sumStats(group.map((r) => r.playoffs).filter(Boolean), keys),
           },
