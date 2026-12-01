@@ -11,7 +11,8 @@ Les vues Wikipédia servent de critère « connu du public » :
    Poids des vues : VIEWS_WEIGHT, ou HOMONYM_WEIGHT si l'article a un titre d'homonyme
    (ex. « Matt_Murray_(ice_hockey,_born_1998) ») : ses vues sont gonflées par les gens qui cherchent l'autre.
    Sans article : prédiction seule.
-3. Difficulté = 100 − rang centile de la notoriété.
+3. Difficulté = 100 × (1 − r^SKEW), r = rang centile de la notoriété (1 = le plus connu).
+   SKEW > 1 pousse la majorité vers 100 : seuls les joueurs vraiment connus ont un score bas.
 """
 import datetime
 import json
@@ -22,6 +23,7 @@ import numpy as np
 DATA = Path(__file__).resolve().parent.parent / "data"
 VIEWS_WEIGHT = 0.5
 HOMONYM_WEIGHT = 0.15
+SKEW = 3
 
 
 def rank_pct(values):
@@ -62,7 +64,7 @@ def main():
     homonym = np.array(["_(" in views.get(str(p["id"]), {}).get("article", "") for p in index])
     weight = np.where(homonym, HOMONYM_WEIGHT, VIEWS_WEIGHT) * has_article
     notoriety = weight * log_views + (1 - weight) * predicted
-    difficulty = np.round(100 * (1 - rank_pct(notoriety))).astype(int)
+    difficulty = np.round(100 * (1 - rank_pct(notoriety) ** SKEW)).astype(int)
 
     for p, d in zip(index, difficulty):
         p["difficulty"] = int(d)

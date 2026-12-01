@@ -17,7 +17,7 @@ OUT = DATA / "daily.json"
 AHEAD = 60  # jours générés à l'avance
 NO_REPEAT = 3 * 365
 # Tranche de difficulté (0-100) par jour de la semaine, lundi = 0
-BANDS = [(0, 15), (15, 30), (30, 45), (45, 60), (55, 70), (65, 80), (75, 90)]
+BANDS = [(0, 20), (20, 40), (40, 55), (55, 70), (70, 82), (82, 92), (92, 99)]
 
 
 def difficulty(index):

@@ -99,7 +99,7 @@
 - **Couche commune : notoriété** (`pipeline/difficulty.py`, ajoute `difficulty` à l'index) :
   - Critère « connu du public » : vues Wikipédia anglaises sur 12 mois (`pipeline/notoriety.py`, lien via Wikidata P3522 ; 8 784 / 8 823 joueurs). Rafraîchies chaque semaine.
   - Prédiction de log(1 + vues) par régression : production (rang dans la position F/D/G), log matchs LNH, log trophées, Temple, Top 100, oubli log(1 + années) × log(1 + matchs) (l'oubli pèse selon la taille de la carrière). R² ≈ 0,66.
-  - Notoriété = 0,5 × vues réelles + 0,5 × vues prédites ; 0,15 / 0,85 si l'article est un homonyme (titre « Nom_(ice_hockey,_born_…) », vues gonflées par l'autre) ; prédiction seule sans article. Difficulté = 100 − rang centile parmi les 8 823 joueurs.
+  - Notoriété = 0,5 × vues réelles + 0,5 × vues prédites ; 0,15 / 0,85 si l'article est un homonyme (titre « Nom_(ice_hockey,_born_…) », vues gonflées par l'autre) ; prédiction seule sans article. Difficulté = 100 × (1 − r³), r = rang centile de la notoriété parmi les 8 823 joueurs : la majorité est poussée vers 100, seuls les joueurs vraiment connus ont un score bas (actif de 5 matchs ≈ 75).
   - Pourquoi pas une FA : 2 facteurs (volume : vues/matchs/production ; prestige : trophées/Temple/Top 100), et un seul facteur dégénère (cas de Heywood sur la production, r = 0,95 avec les matchs).
   - Récence : log(1 + années) choisi (R² 0,602, racine 0,608, linéaire 0,565).
 - **UI** : « Difficulty N/100 » + une courte phrase d'échelle (« 0 is a household name, 100 is a deep cut »), en-tête du Daily et page Challenge.
@@ -131,7 +131,7 @@
 
 ## Daily challenge
 - Même joueur pour tout le monde chaque jour, et classement contre les autres joueurs du jour.
-- **Choix du joueur du jour** : `pipeline/daily.py` → `data/daily.json` ({date: id}), jours ajoutés jusqu'à J+60, dates publiées jamais modifiées, tirage déterministe, pas de répétition sur 3 ans. Tranches de difficulté par jour (lundi 0-15 → dimanche 75-90). Utilise le score `difficulty` de l'index.
+- **Choix du joueur du jour** : `pipeline/daily.py` → `data/daily.json` ({date: id}), jours ajoutés jusqu'à J+60, dates publiées jamais modifiées, tirage déterministe, pas de répétition sur 3 ans. Tranches de difficulté par jour (lundi 0-20, mardi 20-40, mercredi 40-55, jeudi 55-70, vendredi 70-82, samedi 82-92, dimanche 92-99). Utilise le score `difficulty` de l'index.
 - **Fait (V1, sans backend)** : page d'accueil `/`, « Daily #N · jour », date en heure de l'Est, partie gardée dans le navigateur (rafraîchir ne réinitialise ni les essais ni les déblocages), une seule partie par jour, « Next player in X h ».
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
