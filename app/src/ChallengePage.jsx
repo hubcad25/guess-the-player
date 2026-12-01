@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { bioValues, FIELDS } from './Card'
 import { encodeChallenge } from './challengeCode'
-import PlayerSearch, { difficultyLabel, playerMeta } from './PlayerSearch'
+import Difficulty from './Difficulty'
+import PlayerSearch, { playerMeta } from './PlayerSearch'
 
 // Page « Challenge » : chercher un joueur, choisir ce qu'on cache, copier le lien.
 // `?player=<id>` présélectionne le joueur (depuis sa page).
@@ -73,7 +74,9 @@ export default function ChallengePage({ index }) {
           <p className="picked">
             {picked.name} <span className="meta">{playerMeta(picked)}</span>
           </p>
-          {picked.difficulty !== undefined && <p className="difficulty">{difficultyLabel(picked)}</p>}
+          <p className="difficulty-line">
+            <Difficulty value={picked.difficulty} />
+          </p>
 
           <div className="field-label-row">
             <p className="field-label">What your friend sees</p>

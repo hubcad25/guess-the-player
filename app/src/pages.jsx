@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Card from './Card'
+import Difficulty from './Difficulty'
 import Game from './Game'
 import { decodeChallenge } from './challengeCode'
 
@@ -55,7 +56,7 @@ export function DailyPage({ index }) {
     <>
       <p className="daily-head">
         Daily #{number} · {weekday}
-        {difficulty !== undefined && <span className="difficulty">Difficulty {difficulty}/100</span>}
+        <Difficulty value={difficulty} />
       </p>
       <Game
         index={index}

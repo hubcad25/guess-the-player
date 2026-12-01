@@ -143,9 +143,34 @@ main {
   color: var(--accent);
 }
 
+.difficulty-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-left: 12px;
+}
+
+.difficulty-scale {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.difficulty-line {
+  margin: 6px 0 0;
+}
+
+.difficulty-line .difficulty-wrap {
+  margin-left: 0;
+}
+
 .difficulty {
   display: inline-block;
-  margin: 0 0 0 12px;
+  margin: 0;
   padding: 1px 8px;
   border: 1px solid currentColor;
   font-family: var(--cond);
@@ -154,10 +179,6 @@ main {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink);
-}
-
-p.difficulty {
-  margin: 6px 0 0;
 }
 
 .daily-next {
@@ -751,9 +772,34 @@ button.unlock:hover {
 
 .layout.done .verdict p,
 .layout.done .misses,
-.layout.done .difficulty {
+.layout.done .difficulty-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-left: 12px;
+}
+
+.difficulty-scale {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.difficulty-line {
+  margin: 6px 0 0;
+}
+
+.difficulty-line .difficulty-wrap {
+  margin-left: 0;
+}
+
+.difficulty {
   display: inline-block;
-  margin: 0 0 0 12px;
+  margin: 0;
   padding: 1px 8px;
   border: 1px solid currentColor;
   font-family: var(--cond);
@@ -762,10 +808,6 @@ button.unlock:hover {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink);
-}
-
-p.difficulty {
-  margin: 6px 0 0;
 }
 
 .daily-next {

@@ -9,8 +9,6 @@ const years = (p) =>
 
 export const playerMeta = (p) => `${p.position} · ${years(p)} · ${p.nhlGP} GP`
 
-export const difficultyLabel = (p) => (p.difficulty === undefined ? '' : `Difficulty ${p.difficulty}/100`)
-
 // Recherche d'un joueur par nom, navigable au clavier.
 export default function PlayerSearch({ index, onPick, placeholder = 'Search by name', autoFocus, id }) {
   const [query, setQuery] = useState('')

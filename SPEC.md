@@ -102,7 +102,7 @@
   - Notoriété = 0,7 × vues réelles + 0,3 × vues prédites (prédiction seule sans article). Difficulté = 100 − rang centile.
   - Pourquoi pas une FA : 2 facteurs (volume : vues/matchs/production ; prestige : trophées/Temple/Top 100), et un seul facteur dégénère (cas de Heywood sur la production, r = 0,95 avec les matchs).
   - Récence : log(1 + années) choisi (R² 0,602, racine 0,608, linéaire 0,565).
-- **UI** : seulement « Difficulty N/100 », sans explication (en-tête du Daily, page Challenge).
+- **UI** : « Difficulty N/100 » + une courte phrase d'échelle (« 0 is a household name, 100 is a deep cut »), en-tête du Daily et page Challenge.
 - **Couche perso : familiarité (V1.5, profil)** : un joueur passé par une équipe suivie pendant des saisons suivies devient plus facile, pondéré par les matchs joués avec cette équipe à ces années-là.
 - **Usage** :
   - Daily : choisi sur la notoriété seule (scores comparables entre joueurs) ; difficulté croissante dans la semaine (lundi facile → dimanche difficile).
