@@ -878,61 +878,37 @@ button.link:hover {
     flex-direction: column;
     gap: 0;
   }
-  /* Tableau allégé : saison régulière sans A, PUN ni +/- (ni D ni BL pour les gardiens), pas de séries */
-  .stats .c-assists,
-  .stats .c-pim,
-  .stats .c-plusMinus,
-  .stats .c-losses,
-  .stats .c-shutouts,
-  .stats .po,
-  .stats tr.group th:last-child,
-  .stats tr.cup {
-    display: none;
-  }
+  /* Tableau complet, texte plus petit, défilement horizontal dans la carte */
   .stats {
-    font-size: 13.5px;
+    font-size: 12px;
   }
   .stats td,
   .stats th {
-    padding: 3px 3px;
+    padding: 3px 4px;
   }
   .stats th {
-    font-size: 13px;
+    font-size: 12.5px;
   }
-  .team-name {
-    max-width: 84px;
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
   }
   .logo {
     width: 16px;
     height: 16px;
   }
-  span.logo {
-    display: none;
-  }
-  .team-cell {
-    gap: 4px;
+  .trophy-icon {
+    height: 16px;
   }
   .season-full {
     display: none;
-  }
-  .trophy-icon {
-    height: 16px;
   }
   .season-short {
     display: inline;
   }
   .league {
     min-width: 0;
-    max-width: 46px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    vertical-align: middle;
-    padding: 1px 3px;
-    font-size: 11.5px;
-  }
-  .face {
-    padding: 12px 10px;
+    padding: 1px 4px;
+    font-size: 11px;
   }
   .header-search {
     max-width: none;
