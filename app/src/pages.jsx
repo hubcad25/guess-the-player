@@ -32,8 +32,7 @@ const storage = {
 export function DailyPage({ index }) {
   const [calendar, setCalendar] = useState(null)
   const day = todayKey()
-  const key = `daily:${day}`
-  const [done, setDone] = useState(() => !!storage.get(key)?.result)
+  const [done, setDone] = useState(false)
 
   useEffect(() => {
     fetch('/data/daily.json')
@@ -47,12 +46,16 @@ export function DailyPage({ index }) {
   if (!playerId) return <ComingSoon title="Daily">No player scheduled today.</ComingSoon>
 
   const number = Object.keys(calendar).sort().indexOf(day) + 1
+  // La clé inclut le joueur : une partie gardée ne s'applique jamais à un autre joueur.
+  const key = `daily:${day}:${playerId}`
+  const difficulty = index.find((p) => p.id === playerId)?.difficulty
   const weekday = new Date(`${day}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long' })
 
   return (
     <>
       <p className="daily-head">
         Daily #{number} · {weekday}
+        {difficulty !== undefined && <span className="difficulty">Difficulty {difficulty}/100</span>}
       </p>
       <Game
         index={index}
@@ -63,7 +66,7 @@ export function DailyPage({ index }) {
           setDone(!!s.result)
         }}
       >
-        {done && <p className="muted daily-next">Next player in {hoursLeft()} h.</p>}
+        {(done || storage.get(key)?.result) && <p className="muted daily-next">Next player in {hoursLeft()} h.</p>}
       </Game>
     </>
   )

@@ -1,0 +1,68 @@
+"""Score de difficulté 0-100 de chaque joueur (100 = très difficile), ajouté à data/index.json.
+
+Usage : python pipeline/difficulty.py   (après build_index.py et notoriety.py)
+
+Les vues Wikipédia servent de critère « connu du public » :
+1. On prédit log(1 + vues) à partir de la carrière : production (rang dans la position), matchs LNH,
+   trophées, Temple, Top 100, et l'oubli log(1 + années depuis la dernière saison LNH).
+2. Notoriété = mélange des vues réelles (poids VIEWS_WEIGHT) et des vues prédites, qui stabilisent les cas
+   bruités (article manquant, homonyme, pic d'actualité). Sans article : prédiction seule.
+3. Difficulté = 100 − rang centile de la notoriété.
+"""
+import datetime
+import json
+from pathlib import Path
+
+import numpy as np
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+VIEWS_WEIGHT = 0.7
+
+
+def rank_pct(values):
+    order = values.argsort(kind="stable")
+    ranks = np.empty(len(values))
+    ranks[order] = np.arange(len(values))
+    return ranks / (len(values) - 1)
+
+
+def main():
+    index = json.loads((DATA / "index.json").read_text())
+    views = json.loads((DATA / "notoriety.json").read_text())
+    year = datetime.date.today().year
+
+    group = np.array(["G" if p["position"] == "G" else "D" if p["position"] == "D" else "F" for p in index])
+    prod = np.array([(p["nhlWins"] if p["position"] == "G" else p["nhlPoints"]) or 0 for p in index], float)
+    prod_pct = np.zeros(len(index))
+    for g in ("F", "D", "G"):
+        mask = group == g
+        prod_pct[mask] = rank_pct(prod[mask])
+    last = np.array([(p["lastSeason"] or 0) // 10000 for p in index])
+    years = np.where([p["isActive"] for p in index], 0, np.clip(year - last, 0, None))
+    features = np.column_stack([
+        np.ones(len(index)),
+        prod_pct,
+        np.log1p([p["nhlGP"] for p in index]),
+        np.log1p([p["trophies"] for p in index]),
+        [p["inHHOF"] for p in index],
+        [p["inTop100AllTime"] for p in index],
+        np.log1p(years),
+    ]).astype(float)
+
+    has_article = np.array([str(p["id"]) in views for p in index])
+    log_views = np.array([np.log1p(views.get(str(p["id"]), {}).get("views", 0)) for p in index])
+    coef, *_ = np.linalg.lstsq(features[has_article], log_views[has_article], rcond=None)
+    predicted = features @ coef
+
+    notoriety = np.where(has_article, VIEWS_WEIGHT * log_views + (1 - VIEWS_WEIGHT) * predicted, predicted)
+    difficulty = np.round(100 * (1 - rank_pct(notoriety))).astype(int)
+
+    for p, d in zip(index, difficulty):
+        p["difficulty"] = int(d)
+    (DATA / "index.json").write_text(json.dumps(index, ensure_ascii=False))
+    r2 = 1 - ((log_views - predicted)[has_article] ** 2).sum() / ((log_views[has_article] - log_views[has_article].mean()) ** 2).sum()
+    print(f"{len(index)} joueurs ; R² de la prédiction des vues : {r2:.2f}")
+
+
+if __name__ == "__main__":
+    main()

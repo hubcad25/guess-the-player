@@ -96,15 +96,17 @@
 
 ## Difficulté
 - **Score continu 0-100 par joueur** (100 = très difficile), calculé dans le pipeline et stocké dans l'index. Pas de paliers arbitraires.
-- **Couche commune : notoriété**, combinaison pondérée (poids à régler sur les vraies données) de :
-  - **Vues Wikipédia** (anglais) sur les 12 derniers mois : mesure réelle de qui le public connaît. Lien joueur → article via Wikidata (propriété P3522 « NHL.com player ID ») ; 8 784 / 8 823 joueurs ont un article. API : `wikimedia.org/api/rest_v1/metrics/pageviews/per-article/...`.
-  - **Carrière LNH** : matchs, points (victoires pour les gardiens), trophées, Temple, Top 100.
-  - **Récence** : à carrière égale, un joueur récent est plus facile qu'un ancien (ex. un joueur moyen de 2026 < un joueur moyen de 2005). Fonction décroissante des années depuis la dernière saison LNH.
+- **Couche commune : notoriété** (`pipeline/difficulty.py`, ajoute `difficulty` à l'index) :
+  - Critère « connu du public » : vues Wikipédia anglaises sur 12 mois (`pipeline/notoriety.py`, lien via Wikidata P3522 ; 8 784 / 8 823 joueurs). Rafraîchies chaque semaine.
+  - Prédiction de log(1 + vues) par régression : production (rang dans la position F/D/G), log matchs LNH, log trophées, Temple, Top 100, oubli log(1 + années depuis la dernière saison). R² ≈ 0,69.
+  - Notoriété = 0,7 × vues réelles + 0,3 × vues prédites (prédiction seule sans article). Difficulté = 100 − rang centile.
+  - Pourquoi pas une FA : 2 facteurs (volume : vues/matchs/production ; prestige : trophées/Temple/Top 100), et un seul facteur dégénère (cas de Heywood sur la production, r = 0,95 avec les matchs).
+  - Récence : log(1 + années) choisi (R² 0,602, racine 0,608, linéaire 0,565).
+- **UI** : seulement « Difficulty N/100 », sans explication (en-tête du Daily, page Challenge).
 - **Couche perso : familiarité (V1.5, profil)** : un joueur passé par une équipe suivie pendant des saisons suivies devient plus facile, pondéré par les matchs joués avec cette équipe à ces années-là.
 - **Usage** :
   - Daily : choisi sur la notoriété seule (scores comparables entre joueurs) ; difficulté croissante dans la semaine (lundi facile → dimanche difficile).
   - Challenge a friend : affiche la difficulté du joueur choisi (ex. « 72/100 »).
-- Pipeline : `pipeline/notoriety.py` → `data/notoriety.json` (vues Wikipédia), rafraîchi chaque semaine ; `build_index.py` calcule le score.
 
 ## App (hors pipeline)
 - **Challenge entre amis** : flux principal = on pense à un joueur (« ah oui, lui ! »), on le cherche par son nom, puis on l'envoie à un ami.
@@ -129,7 +131,7 @@
 
 ## Daily challenge
 - Même joueur pour tout le monde chaque jour, et classement contre les autres joueurs du jour.
-- **Choix du joueur du jour** : `pipeline/daily.py` → `data/daily.json` ({date: id}), jours ajoutés jusqu'à J+60, dates publiées jamais modifiées, tirage déterministe, pas de répétition sur 3 ans. Tranches de difficulté par jour (lundi 0-15 → dimanche 75-90). Repli provisoire sur les matchs LNH tant que le score de difficulté n'existe pas. **À régénérer une fois la difficulté calculée, avant la mise en ligne.**
+- **Choix du joueur du jour** : `pipeline/daily.py` → `data/daily.json` ({date: id}), jours ajoutés jusqu'à J+60, dates publiées jamais modifiées, tirage déterministe, pas de répétition sur 3 ans. Tranches de difficulté par jour (lundi 0-15 → dimanche 75-90). Utilise le score `difficulty` de l'index.
 - **Fait (V1, sans backend)** : page d'accueil `/`, « Daily #N · jour », date en heure de l'Est, partie gardée dans le navigateur (rafraîchir ne réinitialise ni les essais ni les déblocages), une seule partie par jour, « Next player in X h ».
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
@@ -144,4 +146,4 @@
 
 ## Questions ouvertes
 - Pubs : nom de domaine, et vérifier les conditions d'utilisation de la LNH (données et photos) avant de monétiser.
-- Poids exacts du score de difficulté (notoriété / carrière / récence).
+- Valider le score de difficulté avec des étiquettes « je connais / je connais pas » (plus tard).

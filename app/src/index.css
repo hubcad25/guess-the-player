@@ -143,6 +143,23 @@ main {
   color: var(--accent);
 }
 
+.difficulty {
+  display: inline-block;
+  margin: 0 0 0 12px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+p.difficulty {
+  margin: 6px 0 0;
+}
+
 .daily-next {
   margin: 12px 0 0;
 }
@@ -734,7 +751,24 @@ button.unlock:hover {
 
 .layout.done .verdict p,
 .layout.done .misses,
-.layout.done .daily-next {
+.layout.done .difficulty {
+  display: inline-block;
+  margin: 0 0 0 12px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+p.difficulty {
+  margin: 6px 0 0;
+}
+
+.daily-next {
   margin: 0;
 }
 
@@ -912,7 +946,7 @@ button.link:hover {
     top: auto;
     bottom: 0;
     z-index: 20;
-    margin: 0 -16px;
+    margin: 14px -16px 0;
     border-width: 2px 0 0;
     padding: 12px 16px;
   }
