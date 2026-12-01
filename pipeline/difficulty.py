@@ -23,7 +23,7 @@ import numpy as np
 DATA = Path(__file__).resolve().parent.parent / "data"
 VIEWS_WEIGHT = 0.5
 HOMONYM_WEIGHT = 0.15
-SKEW = 3
+SKEW = 2.5
 
 
 def rank_pct(values):
