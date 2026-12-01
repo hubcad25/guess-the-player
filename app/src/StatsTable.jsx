@@ -79,7 +79,7 @@ export default function StatsTable({ player }) {
               <td className="left team">
                 <span className="team-cell">
                   {r.league === 'NHL' && logos[r.season]?.[r.team] ? (
-                    <img className="logo" src={logos[r.season][r.team]} alt="" loading="lazy" />
+                    <img className="logo" src={`/data/logos/${logos[r.season][r.team]}.svg`} alt="" loading="lazy" />
                   ) : (
                     <span className="logo" />
                   )}
