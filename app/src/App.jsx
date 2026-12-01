@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import Card from './Card'
+import Card, { FIELDS } from './Card'
 import GuessInput, { norm } from './GuessInput'
 
 function pickId(index, exclude) {
   const pool = index.filter((p) => p.id !== exclude)
   return pool[Math.floor(Math.random() * pool.length)].id
 }
+
+const params = new URLSearchParams(location.search)
+const FIELD_KEYS = new Set(FIELDS.map(([k]) => k))
+const hiddenFromUrl = new Set((params.get('h') ?? '').split(',').filter((k) => FIELD_KEYS.has(k)))
+
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
 export default function App() {
   const [index, setIndex] = useState(null)
@@ -14,7 +20,8 @@ export default function App() {
   const [guess, setGuess] = useState('')
   const [misses, setMisses] = useState([])
   const [result, setResult] = useState(null) // null | 'won' | 'lost'
-  const [showBack, setShowBack] = useState(false)
+  const [hidden, setHidden] = useState(hiddenFromUrl)
+  const [unlocks, setUnlocks] = useState(0)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -22,7 +29,7 @@ export default function App() {
       .then((r) => r.json())
       .then((ix) => {
         setIndex(ix)
-        const fromUrl = Number(new URLSearchParams(location.search).get('p'))
+        const fromUrl = Number(params.get('p'))
         setPlayerId(ix.some((p) => p.id === fromUrl) ? fromUrl : pickId(ix))
       })
   }, [])
@@ -37,32 +44,46 @@ export default function App() {
 
   const names = useMemo(() => (index ? [...new Set(index.map((p) => p.name))].sort() : []), [index])
 
-  const reveal = (outcome) => {
+  const finish = (outcome) => {
     setResult(outcome)
-    setShowBack(true)
     scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const submit = (e) => {
     e.preventDefault()
     if (!guess.trim() || result) return
-    if (norm(guess) === norm(`${player.firstName} ${player.lastName}`)) reveal('won')
+    if (norm(guess) === norm(`${player.firstName} ${player.lastName}`)) finish('won')
     else setMisses((m) => [...m, guess.trim()])
     setGuess('')
+  }
+
+  const toggleHidden = (key) =>
+    setHidden((h) => {
+      const next = new Set(h)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+
+  const unlock = (key) => {
+    toggleHidden(key)
+    setUnlocks((u) => u + 1)
   }
 
   const next = () => {
     setPlayerId(pickId(index, playerId))
     setMisses([])
     setResult(null)
-    setShowBack(false)
+    setUnlocks(0)
     setGuess('')
     setCopied(false)
     history.replaceState(null, '', location.pathname)
   }
 
   const challenge = async () => {
-    await navigator.clipboard.writeText(`${location.origin}${location.pathname}?p=${player.id}`)
+    const h = FIELDS.map(([k]) => k).filter((k) => hidden.has(k))
+    const url = `${location.origin}${location.pathname}?p=${player.id}${h.length ? `&h=${h.join(',')}` : ''}`
+    await navigator.clipboard.writeText(url)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -77,22 +98,19 @@ export default function App() {
         <p className="loading">Loading…</p>
       ) : (
         <div className="layout">
-          <Card player={player} revealed={showBack} />
+          <Card player={player} revealed={!!result} hidden={hidden} onUnlock={unlock} />
 
           <aside className="panel">
             {result ? (
               <div className="verdict">
                 <p className={result}>
-                  {result === 'won'
-                    ? `Correct · ${misses.length + 1} ${misses.length ? 'guesses' : 'guess'}`
-                    : `${player.firstName} ${player.lastName}`}
+                  {result === 'won' ? 'Correct' : 'Missed'}
+                  <span className="score">
+                    {count(misses.length + (result === 'won' ? 1 : 0), 'guess', 'guesses')}
+                    {unlocks > 0 && ` · ${count(unlocks, 'unlock', 'unlocks')}`}
+                  </span>
                 </p>
-                <div className="buttons">
-                  <button type="button" onClick={next}>Next player</button>
-                  <button type="button" className="ghost" onClick={() => setShowBack((b) => !b)}>
-                    {showBack ? 'Show career' : 'Show card'}
-                  </button>
-                </div>
+                <button type="button" onClick={next}>Next player</button>
               </div>
             ) : (
               <form onSubmit={submit}>
@@ -101,7 +119,7 @@ export default function App() {
                   <GuessInput names={names} value={guess} onChange={setGuess} />
                   <button type="submit">Guess</button>
                 </div>
-                <button type="button" className="link" onClick={() => reveal('lost')}>
+                <button type="button" className="link" onClick={() => finish('lost')}>
                   Give up
                 </button>
               </form>
@@ -113,6 +131,18 @@ export default function App() {
                   <li key={i}>{m}</li>
                 ))}
               </ul>
+            )}
+
+            {!result && (
+              <fieldset className="hide-fields">
+                <legend>Hide</legend>
+                {FIELDS.map(([key, label]) => (
+                  <label key={key}>
+                    <input type="checkbox" checked={hidden.has(key)} onChange={() => toggleHidden(key)} />
+                    {label}
+                  </label>
+                ))}
+              </fieldset>
             )}
 
             <button type="button" className="ghost challenge" onClick={challenge}>

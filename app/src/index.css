@@ -203,19 +203,25 @@ main {
   font-size: 14px;
 }
 
-/* Verso */
-.back-inner {
+/* Identité (après la révélation) */
+.identity {
   display: flex;
-  gap: 28px;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-end;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .headshot {
-  width: 200px;
-  max-width: 100%;
+  width: 112px;
+  flex-shrink: 0;
   border: 2px solid var(--ink);
   background: var(--card-edge);
+}
+
+.identity-text {
+  min-width: 0;
 }
 
 .kicker {
@@ -223,7 +229,7 @@ main {
   color: var(--accent);
   font-family: var(--cond);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 16px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -231,29 +237,89 @@ main {
 .name {
   font-family: var(--cond);
   font-weight: 700;
-  font-size: 48px;
+  font-size: 44px;
   line-height: 1;
   text-transform: uppercase;
-  margin: 4px 0 12px;
-}
-
-.honours {
-  margin: 0 0 12px;
-  font-weight: 600;
+  margin: 2px 0 6px;
 }
 
 .awards {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 12.5px;
 }
 
-.awards li {
+.awards .mono {
+  color: var(--ink-soft);
+}
+
+/* Champ masqué */
+button.unlock {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 1px 8px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px dashed var(--accent);
+}
+
+button.unlock:hover {
+  background: var(--accent);
+  color: var(--card);
+}
+
+/* Choix des champs masqués */
+.hide-fields {
+  border: none;
+  border-top: 1px dotted var(--rule);
+  margin: 16px 0 0;
+  padding: 10px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+}
+
+.hide-fields legend {
+  font-family: var(--cond);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 6px 0 0;
+}
+
+.panel .hide-fields label {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  border-bottom: 1px dotted var(--rule);
-  padding: 4px 0;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hide-fields input {
+  flex: none;
+  accent-color: var(--ink);
+}
+
+.score {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: none;
+  color: var(--ink-soft);
+  margin-top: 2px;
 }
 
 /* Mise en page : carte + panneau de réponse toujours accessible */
@@ -371,6 +437,8 @@ button.ghost {
 }
 
 button.ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--card);
 }
 
@@ -452,6 +520,7 @@ button.link:hover {
     flex-direction: row;
   }
   .panel label,
+  .hide-fields,
   .challenge {
     display: none;
   }

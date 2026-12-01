@@ -69,7 +69,16 @@
 - Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
 - Aucune règle de difficulté figée dans les données.
 - **Challenge entre amis** : chercher un joueur, puis partager un lien qui ouvre sa fiche à deviner.
-  - Fait : bouton « Challenge a friend » qui copie le lien `?p=<id>` du joueur en cours. Reste : la recherche d'un joueur précis.
+  - Fait : bouton « Challenge a friend » qui copie le lien `?p=<id>&h=<champs masqués>`. Reste : la recherche d'un joueur précis.
+- **Champs masquables** : position, tir, taille, poids, naissance, repêchage. Cochés dans le panneau (ou via `h=` dans le lien). Un champ masqué peut être débloqué pendant la partie ; le nombre de déblocages s'affiche au score.
+- **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
+
+## Daily challenge (à venir)
+- Même joueur pour tout le monde chaque jour, et classement contre les autres joueurs du jour.
+- **Choix du joueur du jour** : liste planifiée à l'avance dans la branche `data` (ex. `daily/2026-12-01.json`), pas de serveur requis.
+- **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
+- Identité : pseudo anonyme sans compte, au moins au début.
+- **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.
 - Plus tard : afficher les trophées sur leur saison.
 
 ## Ordre de réalisation
