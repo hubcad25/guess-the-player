@@ -878,7 +878,8 @@ button.link:hover {
     flex-direction: column;
     gap: 0;
   }
-  /* Tableau allégé : saison régulière sans PUN ni +/- (ni D ni BL pour les gardiens), pas de séries */
+  /* Tableau allégé : saison régulière sans A, PUN ni +/- (ni D ni BL pour les gardiens), pas de séries */
+  .stats .c-assists,
   .stats .c-pim,
   .stats .c-plusMinus,
   .stats .c-losses,
@@ -889,7 +890,7 @@ button.link:hover {
     display: none;
   }
   .stats {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .stats td,
   .stats th {
@@ -899,7 +900,7 @@ button.link:hover {
     font-size: 13px;
   }
   .team-name {
-    max-width: 76px;
+    max-width: 84px;
   }
   .logo {
     width: 16px;
@@ -928,7 +929,7 @@ button.link:hover {
     white-space: nowrap;
     vertical-align: middle;
     padding: 1px 3px;
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
   .face {
     padding: 12px 10px;
