@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useAssets } from './assets'
 import { FAMILIES, leagueFamily } from './leagues'
 import Trophy from './Trophy'
@@ -52,16 +51,14 @@ const ageAt = (birthDate, season) => {
 }
 
 export default function StatsTable({ player }) {
-  const [showYouth, setShowYouth] = useState(false)
   const { logos, leagues } = useAssets()
   const family = (r) => leagueFamily(leagues, r.league, r.season)
   const goalie = player.position === 'G'
   const regCols = goalie ? GOALIE : [...SKATER, ...SKATER_EXTRA]
   const poCols = goalie ? GOALIE : SKATER
-  const allRows = seasonRows(player.seasons)
-  const isYouth = (r) => r.league !== 'NHL' && ageAt(player.birthDate, r.season) < YOUTH_AGE
-  const youthCount = new Set(allRows.filter(isYouth).map((r) => r.season)).size
-  const rows = showYouth ? allRows : allRows.filter((r) => !isYouth(r))
+  const rows = seasonRows(player.seasons).filter(
+    (r) => r.league === 'NHL' || !(ageAt(player.birthDate, r.season) < YOUTH_AGE),
+  )
   const sumKeys = goalie ? ['gamesPlayed', 'wins', 'losses', 'shutouts'] : ['gamesPlayed', 'goals', 'assists', 'points', 'pim', 'plusMinus']
   const totals = nhlTotals(rows, sumKeys)
   const lines = displayRows(rows, sumKeys)
@@ -152,11 +149,6 @@ export default function StatsTable({ player }) {
           </tfoot>
         )}
       </table>
-      {youthCount > 0 && (
-        <button type="button" className="link youth-toggle" onClick={() => setShowYouth((v) => !v)}>
-          {showYouth ? 'Hide youth hockey' : `Show youth hockey (${youthCount} ${youthCount > 1 ? 'seasons' : 'season'})`}
-        </button>
-      )}
     </div>
   )
 }

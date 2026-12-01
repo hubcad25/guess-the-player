@@ -115,7 +115,7 @@
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
 - **Échanges en cours de saison** : saison écrite une seule fois pour les équipes de la même saison et ligue, puis une ligne discrète « N teams total ».
   - Gardiens : la moyenne et le % d'arrêts du total exigent buts accordés, tirs reçus et temps de jeu par équipe (`goalsAgainst`, `shotsAgainst`, `timeOnIce`), maintenant gardés par `scrape.py`. **À faire après le scrape complet : re-scraper les ~900 gardiens** (`--force`, ~15 min).
-- **Hockey mineur masqué** : saisons où le joueur avait moins de 16 ans au 15 septembre (bantam, peewee, midget…), filtre par âge plutôt que par ligue. Lien « Show youth hockey (N seasons) » sous le tableau.
+- **Hockey mineur retiré** : saisons où le joueur avait moins de 16 ans au 15 septembre (bantam, peewee, midget…), filtre par âge plutôt que par ligue. Jamais affiché.
 - **Coupe Memorial** : pas une ligne à part ; ligne « Memorial Cup » (séries seulement) sous la saison junior de la même équipe.
 - **Familles de ligues** (pastille pleine, sans légende ; libellé au survol) : NHL (marine) > Major pro WHA/KHL + anciennes majeures (bordeaux) > AHL (vert) > pro européennes, toutes divisions (bleu-vert) > junior majeur canadien CHL (orange brûlé) = NCAA (prune) > le reste (contour pâle, pas mis de l'avant). Source : `pipeline/leagues.csv`.
 - Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
