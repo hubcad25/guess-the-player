@@ -1,7 +1,7 @@
 """Images des trophées LNH, détourées (fond noir retiré) pour se fondre dans la carte.
 
 Usage : python pipeline/trophies.py
-Si `rembg` est installé (détourage par IA, modèle isnet-general-use), il sert au détourage ; sinon, règles ci-dessous.
+Si `rembg` est installé (détourage par IA, modèle isnet-general-use), son masque est combiné (union) avec celui des règles ci-dessous.
 Produit app/public/trophies/<slug>.png et app/public/trophies/trophies.json ({"Stanley Cup": "/trophies/stanley-cup.png", ...}).
 
 Les photos d'origine sont sur fond noir. Détourage :
@@ -69,17 +69,27 @@ def finish(rgb, alpha):
 _session = None
 
 
-def cutout_ai(data):
+def alpha_ai(img):
     global _session
     _session = _session or new_session("isnet-general-use")
-    rgba = np.asarray(remove(Image.open(io.BytesIO(data)).convert("RGB"), session=_session)).astype(np.float32)
-    return finish(rgba[..., :3], rgba[..., 3] / 255)
+    return np.asarray(remove(img, session=_session)).astype(np.float32)[..., 3] / 255
 
 
 def cutout(data):
+    """Union des deux détourages : l'IA récupère le verre et les zones sombres, les règles récupèrent
+    ce que l'IA efface parfois (ex. socle du Norris). Le fond noir est retiré par les deux."""
+    img = Image.open(io.BytesIO(data)).convert("RGB")
+    rgb, alpha = cutout_rules(img)
     if remove:
-        return cutout_ai(data)
-    rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(np.float32)
+        ai = alpha_ai(img)
+        # Là où l'IA garde plus que les règles, couleur d'origine (la correction de bord des règles n'y vaut rien)
+        rgb = np.where((ai > alpha)[..., None], np.asarray(img).astype(np.float32), rgb)
+        alpha = np.maximum(alpha, ai)
+    return finish(rgb, alpha)
+
+
+def cutout_rules(img):
+    rgb = np.asarray(img).astype(np.float32)
     peak = rgb.max(axis=2)
 
     # 1. Zone de fond : très sombre et reliée aux bords
@@ -99,7 +109,7 @@ def cutout(data):
     keep = np.isin(parts, 1 + np.flatnonzero(sizes >= MIN_PART * alpha.size))
     alpha = np.where(ndimage.binary_dilation(keep, iterations=2), alpha, 0)
 
-    return finish(rgb, alpha)
+    return rgb, alpha
 
 
 def resize_only(data):
