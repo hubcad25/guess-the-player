@@ -361,6 +361,20 @@ main {
   height: 40px;
 }
 
+/* Joueur échangé : équipes de la même saison regroupées + ligne de total */
+.stats tr.traded td:first-child {
+  border-left: 3px solid var(--rule);
+}
+
+.stats tr.subtotal td {
+  border-top: 1px solid var(--rule);
+  font-style: italic;
+}
+
+.stats tr.subtotal td:first-child {
+  border-left: 3px solid var(--rule);
+}
+
 .stats tfoot td {
   border-top: 2px solid var(--ink);
   font-weight: 600;

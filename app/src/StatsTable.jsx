@@ -1,6 +1,6 @@
 import { useAssets } from './assets'
 import Trophy from './Trophy'
-import { fmtNum, fmtSeason, nhlTotals, seasonRows } from './format'
+import { displayRows, fmtNum, fmtSeason, nhlTotals, seasonRows } from './format'
 
 const SKATER = [
   ['gamesPlayed', 'GP'],
@@ -28,10 +28,10 @@ function Cells({ stats, cols }) {
   ))
 }
 
-// Trophées par ligne : sur la dernière ligne LNH de la saison où ils ont été gagnés.
-function trophiesByRow(rows, awards) {
+// Trophées par ligne : sur la dernière ligne LNH (ou le total LNH) de la saison où ils ont été gagnés.
+function trophiesByRow(lines, awards) {
   const lastNhl = new Map()
-  rows.forEach((r, i) => r.league === 'NHL' && lastNhl.set(r.season, i))
+  lines.forEach((l, i) => l.row.league === 'NHL' && lastNhl.set(l.row.season, i))
   const byRow = new Map()
   for (const a of awards)
     for (const season of a.seasons) {
@@ -49,7 +49,8 @@ export default function StatsTable({ player }) {
   const rows = seasonRows(player.seasons)
   const sumKeys = goalie ? ['gamesPlayed', 'wins', 'losses', 'shutouts'] : ['gamesPlayed', 'goals', 'assists', 'points', 'pim', 'plusMinus']
   const totals = nhlTotals(rows, sumKeys)
-  const rowTrophies = trophiesByRow(rows, player.awards)
+  const lines = displayRows(rows, sumKeys)
+  const rowTrophies = trophiesByRow(lines, player.awards)
 
   return (
     <div className="table-wrap">
@@ -73,12 +74,17 @@ export default function StatsTable({ player }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className={r.league === 'NHL' ? 'nhl' : 'other'}>
-              <td className="left">{fmtSeason(r.season)}</td>
+          {lines.map(({ kind, row: r, first, multi }, i) => (
+            <tr
+              key={i}
+              className={[r.league === 'NHL' ? 'nhl' : 'other', kind === 'total' && 'subtotal', multi && 'traded']
+                .filter(Boolean)
+                .join(' ')}
+            >
+              <td className="left">{kind === 'row' && (first || !multi) ? fmtSeason(r.season) : ''}</td>
               <td className="left team">
                 <span className="team-cell">
-                  {r.league === 'NHL' && logos[r.season]?.[r.team] ? (
+                  {kind === 'row' && r.league === 'NHL' && logos[r.season]?.[r.team] ? (
                     <img className="logo" src={`/data/logos/${logos[r.season][r.team]}.svg`} alt="" loading="lazy" />
                   ) : (
                     <span className="logo" />
@@ -89,7 +95,7 @@ export default function StatsTable({ player }) {
                   ))}
                 </span>
               </td>
-              <td className="left">{r.league}</td>
+              <td className="left">{kind === 'total' ? '' : r.league}</td>
               <Cells stats={r.regular} cols={regCols} />
               {poCols.map(([k, , digits], j) => (
                 <td key={k} className={`num${j === 0 ? ' po-start' : ''}`}>
