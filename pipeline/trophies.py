@@ -1,6 +1,7 @@
 """Images des trophées LNH, détourées (fond noir retiré) pour se fondre dans la carte.
 
 Usage : python pipeline/trophies.py
+Si `rembg` est installé (détourage par IA, modèle isnet-general-use), il sert au détourage ; sinon, règles ci-dessous.
 Produit app/public/trophies/<slug>.png et app/public/trophies/trophies.json ({"Stanley Cup": "/trophies/stanley-cup.png", ...}).
 
 Les photos d'origine sont sur fond noir. Détourage :
@@ -20,6 +21,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+
+try:
+    from rembg import new_session, remove
+except ImportError:
+    remove = None
 
 URL = "https://records.nhl.com/site/api/trophy"
 OUT = Path(__file__).resolve().parent.parent / "app" / "public" / "trophies"
@@ -44,7 +50,35 @@ def get(url):
         return r.read()
 
 
+def lift_metal(rgb):
+    """L'argent poli reflète le fond noir du studio : éclaircit les tons sombres des pixels gris."""
+    hi, lo = rgb.max(axis=2), rgb.min(axis=2)
+    # Écart absolu entre canaux : la saturation relative est trop bruitée dans les tons très sombres.
+    metal = np.clip((SILVER_CHROMA - (hi - lo)) / SILVER_CHROMA, 0, 1)[..., None]
+    lifted = SILVER_BLACK + (255 - SILVER_BLACK) * (rgb / 255) ** SILVER_GAMMA
+    return rgb * (1 - metal) + lifted * metal
+
+
+def finish(rgb, alpha):
+    out = Image.fromarray(np.dstack([lift_metal(rgb), alpha * 255]).astype(np.uint8), "RGBA")
+    out = out.crop(out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    out.thumbnail((HEIGHT * 2, HEIGHT), Image.LANCZOS)
+    return out
+
+
+_session = None
+
+
+def cutout_ai(data):
+    global _session
+    _session = _session or new_session("isnet-general-use")
+    rgba = np.asarray(remove(Image.open(io.BytesIO(data)).convert("RGB"), session=_session)).astype(np.float32)
+    return finish(rgba[..., :3], rgba[..., 3] / 255)
+
+
 def cutout(data):
+    if remove:
+        return cutout_ai(data)
     rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(np.float32)
     peak = rgb.max(axis=2)
 
@@ -65,17 +99,7 @@ def cutout(data):
     keep = np.isin(parts, 1 + np.flatnonzero(sizes >= MIN_PART * alpha.size))
     alpha = np.where(ndimage.binary_dilation(keep, iterations=2), alpha, 0)
 
-    # 4. Éclaircir le métal : gamma sur les pixels gris, fondu progressif vers les pixels colorés
-    hi, lo = rgb.max(axis=2), rgb.min(axis=2)
-    # Écart absolu entre canaux : la saturation relative est trop bruitée dans les tons très sombres.
-    metal = np.clip((SILVER_CHROMA - (hi - lo)) / SILVER_CHROMA, 0, 1)[..., None]
-    lifted = SILVER_BLACK + (255 - SILVER_BLACK) * (rgb / 255) ** SILVER_GAMMA
-    rgb = rgb * (1 - metal) + lifted * metal
-
-    out = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA")
-    out = out.crop(out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
-    out.thumbnail((HEIGHT * 2, HEIGHT), Image.LANCZOS)
-    return out
+    return finish(rgb, alpha)
 
 
 def resize_only(data):
