@@ -275,43 +275,6 @@ button.unlock:hover {
   color: var(--card);
 }
 
-/* Choix des champs masqués */
-.hide-fields {
-  border: none;
-  border-top: 1px dotted var(--rule);
-  margin: 16px 0 0;
-  padding: 10px 0 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 12px;
-}
-
-.hide-fields legend {
-  font-family: var(--cond);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0 6px 0 0;
-}
-
-.panel .hide-fields label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--mono);
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  margin: 0;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.hide-fields input {
-  flex: none;
-  accent-color: var(--ink);
-}
-
 .score {
   display: block;
   font-family: var(--mono);
@@ -520,7 +483,6 @@ button.link:hover {
     flex-direction: row;
   }
   .panel label,
-  .hide-fields,
   .challenge {
     display: none;
   }

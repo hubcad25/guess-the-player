@@ -8,8 +8,7 @@ function pickId(index, exclude) {
 }
 
 const params = new URLSearchParams(location.search)
-const FIELD_KEYS = new Set(FIELDS.map(([k]) => k))
-const hiddenFromUrl = new Set((params.get('h') ?? '').split(',').filter((k) => FIELD_KEYS.has(k)))
+const allHidden = () => new Set(FIELDS.map(([k]) => k))
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
@@ -20,7 +19,7 @@ export default function App() {
   const [guess, setGuess] = useState('')
   const [misses, setMisses] = useState([])
   const [result, setResult] = useState(null) // null | 'won' | 'lost'
-  const [hidden, setHidden] = useState(hiddenFromUrl)
+  const [hidden, setHidden] = useState(allHidden)
   const [unlocks, setUnlocks] = useState(0)
   const [copied, setCopied] = useState(false)
 
@@ -57,16 +56,8 @@ export default function App() {
     setGuess('')
   }
 
-  const toggleHidden = (key) =>
-    setHidden((h) => {
-      const next = new Set(h)
-      if (next.has(key)) next.delete(key)
-      else next.add(key)
-      return next
-    })
-
   const unlock = (key) => {
-    toggleHidden(key)
+    setHidden((h) => new Set([...h].filter((k) => k !== key)))
     setUnlocks((u) => u + 1)
   }
 
@@ -75,15 +66,14 @@ export default function App() {
     setMisses([])
     setResult(null)
     setUnlocks(0)
+    setHidden(allHidden())
     setGuess('')
     setCopied(false)
     history.replaceState(null, '', location.pathname)
   }
 
   const challenge = async () => {
-    const h = FIELDS.map(([k]) => k).filter((k) => hidden.has(k))
-    const url = `${location.origin}${location.pathname}?p=${player.id}${h.length ? `&h=${h.join(',')}` : ''}`
-    await navigator.clipboard.writeText(url)
+    await navigator.clipboard.writeText(`${location.origin}${location.pathname}?p=${player.id}`)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -131,18 +121,6 @@ export default function App() {
                   <li key={i}>{m}</li>
                 ))}
               </ul>
-            )}
-
-            {!result && (
-              <fieldset className="hide-fields">
-                <legend>Hide</legend>
-                {FIELDS.map(([key, label]) => (
-                  <label key={key}>
-                    <input type="checkbox" checked={hidden.has(key)} onChange={() => toggleHidden(key)} />
-                    {label}
-                  </label>
-                ))}
-              </fieldset>
             )}
 
             <button type="button" className="ghost challenge" onClick={challenge}>
