@@ -31,6 +31,7 @@
 
 ## Automatisation (GitHub Actions)
 - `pipeline/update.py` : liste des joueurs → fiches manquantes + joueurs actifs (`--force`) → index.
+- `pipeline/team_logos.py` → `data/team_logos.json` : logo de l'époque par saison et par équipe (classement de fin de saison). `pipeline/trophies.py` → `data/trophies.json` : image de chaque trophée. Récupérés par `update.py` seulement s'ils manquent.
 - `.github/workflows/update-data.yml` : tous les jours à 9 h UTC, lance `update.py` et réécrit la branche `data` (un seul commit, force-push).
 - `.github/workflows/deploy.yml` : à chaque push sur `main` ou après une mise à jour réussie, build de l'app + copie de `data/` + publication sur GitHub Pages (`404.html` = `index.html` pour les routes).
 - **Bootstrap** : la branche `data` est poussée une première fois depuis le scrape complet local.
@@ -108,7 +109,7 @@
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.
-- Plus tard : afficher les trophées sur leur saison.
+- Logo de l'équipe à l'époque devant chaque saison LNH. Après la révélation : trophées (images) sur la ligne de leur saison et dans l'en-tête.
 
 ## Ordre de réalisation
 1. **Scrape échantillon** : ~50 joueurs variés (vedette, obscur, gardien, ancien, actif) pour valider le format des fiches et de l'index.

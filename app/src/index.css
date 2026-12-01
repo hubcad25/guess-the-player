@@ -270,10 +270,29 @@ main {
   font-weight: 600;
 }
 
-.stats .team {
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.team-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  object-fit: contain;
+}
+
+.trophy-icon {
+  height: 22px;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.trophy-img {
+  height: 40px;
+  width: auto;
+  mix-blend-mode: multiply;
 }
 
 .stats tfoot td {
@@ -337,6 +356,12 @@ main {
   flex-wrap: wrap;
   gap: 2px 18px;
   font-size: 12.5px;
+}
+
+.awards li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .awards .mono {

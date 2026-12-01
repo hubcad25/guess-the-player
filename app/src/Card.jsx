@@ -1,3 +1,4 @@
+import { useAssets } from './assets'
 import StatsTable from './StatsTable'
 import { fmtDraft, fmtHeight, fmtPosition, fmtSeason, fmtWeight } from './format'
 
@@ -46,6 +47,7 @@ function Bio({ player, hidden, revealed, onUnlock }) {
 }
 
 function Identity({ player }) {
+  const { trophies } = useAssets()
   const name = `${player.firstName} ${player.lastName}`
   const honours = [player.inHHOF && 'Hockey Hall of Fame', player.inTop100AllTime && 'NHL Top 100 All-Time'].filter(Boolean)
   return (
@@ -62,7 +64,10 @@ function Identity({ player }) {
           <ul className="awards">
             {player.awards.map((a) => (
               <li key={a.trophy}>
-                {a.trophy} <span className="mono">{a.seasons.map(fmtSeason).sort().join(', ')}</span>
+                {trophies[a.trophy] && <img className="trophy-img" src={trophies[a.trophy]} alt="" />}
+                <span>
+                  {a.trophy} <span className="mono">{a.seasons.map(fmtSeason).sort().join(', ')}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -84,7 +89,7 @@ export default function Card({ player, revealed, hidden, onUnlock }) {
           </header>
         )}
         <Bio player={player} hidden={hidden} revealed={revealed} onUnlock={onUnlock} />
-        <StatsTable player={player} />
+        <StatsTable player={player} revealed={revealed} />
       </div>
     </div>
   )
