@@ -99,7 +99,9 @@ export default function StatsTable({ player }) {
                   ) : (
                     <span className="logo" />
                   )}
-                  {r.team}
+                  <span className="team-name" title={r.team}>
+                    {r.team}
+                  </span>
                   {rowTrophies.get(i)?.map((t) => (
                     <Trophy key={t} name={t} label={`${t} · ${fmtSeason(r.season)}`} className="trophy-icon" />
                   ))}

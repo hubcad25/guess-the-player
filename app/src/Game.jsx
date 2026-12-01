@@ -54,7 +54,7 @@ export default function Game({ index, playerId, initialHidden, onNext, nextLabel
   }
 
   return (
-    <div className="layout">
+    <div className={`layout${result ? ' done' : ''}`}>
       <Card player={player} revealed={!!result} hidden={hidden} onUnlock={unlock} />
 
       <aside className="panel">

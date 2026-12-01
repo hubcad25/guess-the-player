@@ -345,6 +345,13 @@ main {
   gap: 6px;
 }
 
+/* Noms d'équipe très longs (hockey mineur) : coupés, nom complet au survol */
+.team-name {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .logo {
   width: 22px;
   height: 22px;
@@ -626,6 +633,35 @@ button.unlock:hover {
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 24px;
   align-items: start;
+}
+
+/* Partie terminée : la carte prend toute la largeur, le verdict passe au-dessus en bandeau */
+.layout.done {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.layout.done .panel {
+  order: -1;
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.layout.done .verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.layout.done .verdict p,
+.layout.done .misses,
+.layout.done .daily-next {
+  margin: 0;
 }
 
 .panel {
