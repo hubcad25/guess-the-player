@@ -133,7 +133,7 @@
 ## Daily challenge
 - Même joueur pour tout le monde chaque jour, et classement contre les autres joueurs du jour.
 - **Choix des joueurs du jour** : `pipeline/daily.py` → `data/daily.json` ({date: {easy, medium, hard, impossible}}), jours ajoutés jusqu'à J+60, dates publiées jamais modifiées, tirage déterministe, pas de répétition sur 3 ans.
-- **Fait (V1, sans backend)** : page d'accueil `/`, « Daily #N · jour », onglets Easy / Medium / Hard / Impossible (ouvre le premier pas encore joué, résultat affiché dans l'onglet), date en heure de l'Est, chaque partie gardée dans le navigateur, une partie par niveau et par jour, « New players in X h » quand les 4 sont faits.
+- **Fait (V1, sans backend)** : page d'accueil `/`, « Daily · Tuesday, December 1, 2026 » (pas de numéro), onglets Easy / Medium / Hard / Impossible (ouvre le premier pas encore joué, résultat affiché dans l'onglet), date en heure de l'Est, chaque partie gardée dans le navigateur, une partie par niveau et par jour, « New players in X h » quand les 4 sont faits.
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.

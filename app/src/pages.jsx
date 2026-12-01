@@ -53,14 +53,18 @@ export function DailyPage({ index }) {
   const resultOf = (level) => storage.get(keyOf(level))?.result
   const firstOpen = LEVELS.find(([k]) => !resultOf(k))?.[0] ?? 'easy'
   const level = players[params.get('level')] ? params.get('level') : firstOpen
-  const number = Object.keys(calendar).sort().indexOf(day) + 1
-  const weekday = new Date(`${day}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long' })
+  const date = new Date(`${day}T12:00:00`).toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  })
   const allDone = LEVELS.every(([k]) => resultOf(k))
 
   return (
     <>
       <p className="daily-head">
-        Daily #{number} · {weekday}
+        Daily · {date}
       </p>
       <nav className="level-tabs">
         {LEVELS.map(([k, label]) => (
