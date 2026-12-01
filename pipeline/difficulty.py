@@ -4,9 +4,13 @@ Usage : python pipeline/difficulty.py   (après build_index.py et notoriety.py)
 
 Les vues Wikipédia servent de critère « connu du public » :
 1. On prédit log(1 + vues) à partir de la carrière : production (rang dans la position), matchs LNH,
-   trophées, Temple, Top 100, et l'oubli log(1 + années depuis la dernière saison LNH).
-2. Notoriété = mélange des vues réelles (poids VIEWS_WEIGHT) et des vues prédites, qui stabilisent les cas
-   bruités (article manquant, homonyme, pic d'actualité). Sans article : prédiction seule.
+   trophées, Temple, Top 100, et l'oubli log(1 + années depuis la dernière saison LNH) × log(1 + matchs) :
+   l'oubli pèse selon la taille de la carrière, pour qu'un joueur actif de 5 matchs ne soit pas jugé connu
+   simplement parce qu'il est récent.
+2. Notoriété = mélange des vues réelles et des vues prédites, qui stabilisent les cas bruités.
+   Poids des vues : VIEWS_WEIGHT, ou HOMONYM_WEIGHT si l'article a un titre d'homonyme
+   (ex. « Matt_Murray_(ice_hockey,_born_1998) ») : ses vues sont gonflées par les gens qui cherchent l'autre.
+   Sans article : prédiction seule.
 3. Difficulté = 100 − rang centile de la notoriété.
 """
 import datetime
@@ -16,7 +20,8 @@ from pathlib import Path
 import numpy as np
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-VIEWS_WEIGHT = 0.7
+VIEWS_WEIGHT = 0.5
+HOMONYM_WEIGHT = 0.15
 
 
 def rank_pct(values):
@@ -46,7 +51,7 @@ def main():
         np.log1p([p["trophies"] for p in index]),
         [p["inHHOF"] for p in index],
         [p["inTop100AllTime"] for p in index],
-        np.log1p(years),
+        np.log1p(years) * np.log1p([p["nhlGP"] for p in index]),
     ]).astype(float)
 
     has_article = np.array([str(p["id"]) in views for p in index])
@@ -54,7 +59,9 @@ def main():
     coef, *_ = np.linalg.lstsq(features[has_article], log_views[has_article], rcond=None)
     predicted = features @ coef
 
-    notoriety = np.where(has_article, VIEWS_WEIGHT * log_views + (1 - VIEWS_WEIGHT) * predicted, predicted)
+    homonym = np.array(["_(" in views.get(str(p["id"]), {}).get("article", "") for p in index])
+    weight = np.where(homonym, HOMONYM_WEIGHT, VIEWS_WEIGHT) * has_article
+    notoriety = weight * log_views + (1 - weight) * predicted
     difficulty = np.round(100 * (1 - rank_pct(notoriety))).astype(int)
 
     for p, d in zip(index, difficulty):
