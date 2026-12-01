@@ -73,6 +73,12 @@
 - **Champs masquables** : position, tir, taille, poids, naissance, repêchage. Cochés dans le panneau (ou via `h=` dans le lien). Un champ masqué peut être débloqué pendant la partie ; le nombre de déblocages s'affiche au score.
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
 
+## Profil joueur (à venir)
+- Le joueur décrit ce qu'il connaît : équipes préférées, saisons suivies et à quel point (ex. 2005-2015 « beaucoup »), ligues suivies (junior, NCAA, Europe).
+- Sert à ajuster la difficulté : un joueur obscur d'une équipe suivie = plus facile qu'un joueur obscur d'ailleurs.
+- **Stockage** : localStorage au début (aucun compte). Lié à un compte seulement si le backend du daily challenge existe.
+- **Impact sur l'index** : il faut savoir quand un joueur était avec chaque équipe, donc ajouter les paires équipe LNH + saisons (ex. `[{"team": "PIT", "from": 2005, "to": 2011}]`) au lieu de la simple liste `nhlTeams`.
+
 ## Daily challenge (à venir)
 - Même joueur pour tout le monde chaque jour, et classement contre les autres joueurs du jour.
 - **Choix du joueur du jour** : liste planifiée à l'avance dans la branche `data` (ex. `daily/2026-12-01.json`), pas de serveur requis.
