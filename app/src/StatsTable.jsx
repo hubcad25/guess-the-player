@@ -1,4 +1,5 @@
 import { useAssets } from './assets'
+import Trophy from './Trophy'
 import { fmtNum, fmtSeason, nhlTotals, seasonRows } from './format'
 
 const SKATER = [
@@ -41,7 +42,7 @@ function trophiesByRow(rows, awards) {
 }
 
 export default function StatsTable({ player }) {
-  const { logos, trophies } = useAssets()
+  const { logos } = useAssets()
   const goalie = player.position === 'G'
   const regCols = goalie ? GOALIE : [...SKATER, ...SKATER_EXTRA]
   const poCols = goalie ? GOALIE : SKATER
@@ -84,7 +85,7 @@ export default function StatsTable({ player }) {
                   )}
                   {r.team}
                   {rowTrophies.get(i)?.map((t) => (
-                    <img key={t} className="trophy-icon" src={trophies[t]} alt={t} title={t} loading="lazy" />
+                    <Trophy key={t} name={t} label={`${t} · ${fmtSeason(r.season)}`} className="trophy-icon" />
                   ))}
                 </span>
               </td>

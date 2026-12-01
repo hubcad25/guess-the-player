@@ -326,6 +326,37 @@ main {
   height: 22px;
 }
 
+/* Infobulle immédiate */
+.tip {
+  position: relative;
+  display: inline-flex;
+  cursor: help;
+}
+
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  padding: 4px 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.tip:hover::after,
+.tip:focus-visible::after {
+  opacity: 1;
+}
+
 .trophy-img {
   height: 40px;
 }

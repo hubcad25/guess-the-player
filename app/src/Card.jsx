@@ -1,5 +1,5 @@
-import { useAssets } from './assets'
 import StatsTable from './StatsTable'
+import Trophy from './Trophy'
 import { fmtDraft, fmtHeight, fmtPosition, fmtSeason, fmtWeight } from './format'
 
 // Champs de la bio qu'on peut masquer (clé courte utilisée dans le lien de challenge).
@@ -47,7 +47,6 @@ function Bio({ player, hidden, revealed, onUnlock }) {
 }
 
 function Identity({ player }) {
-  const { trophies } = useAssets()
   const name = `${player.firstName} ${player.lastName}`
   const honours = [player.inHHOF && 'Hockey Hall of Fame', player.inTop100AllTime && 'NHL Top 100 All-Time'].filter(Boolean)
   return (
@@ -64,7 +63,7 @@ function Identity({ player }) {
           <ul className="awards">
             {player.awards.map((a) => (
               <li key={a.trophy}>
-                {trophies[a.trophy] && <img className="trophy-img" src={trophies[a.trophy]} alt="" />}
+                <Trophy name={a.trophy} className="trophy-img" />
                 <span>
                   {a.trophy} <span className="mono">{a.seasons.map(fmtSeason).sort().join(', ')}</span>
                 </span>
