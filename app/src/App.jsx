@@ -10,9 +10,9 @@ function pickId(index, exclude) {
 
 const params = new URLSearchParams(location.search)
 const allHidden = () => new Set(FIELDS.map(([k]) => k))
-// Lien de challenge : `open=` liste les champs laissés visibles par l'ami.
-const openFromUrl = (params.get('open') ?? '').split(',')
-const initialHidden = () => new Set([...allHidden()].filter((k) => !openFromUrl.includes(k)))
+// Lien de challenge : `hide=` liste les champs masqués (tout le reste est visible).
+const initialHidden = () =>
+  params.has('hide') ? new Set(params.get('hide').split(',').filter((k) => allHidden().has(k))) : allHidden()
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 

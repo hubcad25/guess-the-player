@@ -70,8 +70,8 @@
 - Aucune règle de difficulté figée dans les données.
 - **Challenge entre amis** : flux principal = on pense à un joueur (« ah oui, lui ! »), on le cherche par son nom, puis on l'envoie à un ami.
   1. Page/mode « Create a challenge » : recherche par nom dans l'index (homonymes distingués par position et années).
-  2. Aperçu de sa fiche + choix des champs que l'ami verra déjà débloqués.
-  3. Copie du lien `?p=<id>&open=<champs>`.
+  2. Choix des champs à cacher à l'ami (tout est visible par défaut).
+  3. Copie du lien `?p=<id>&hide=<champs>`.
   - Fait : les 3 étapes dans le panneau (sans aperçu de la fiche). Reste : accès sur mobile.
 - **Bio masquée par défaut** : position, tir, taille, poids, naissance, repêchage. Chaque champ se débloque pendant la partie ; le nombre de déblocages s'affiche au score.
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.

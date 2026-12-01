@@ -14,7 +14,7 @@ export default function ChallengeBox({ index }) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(-1)
   const [picked, setPicked] = useState(null)
-  const [visible, setVisible] = useState(new Set())
+  const [hiddenFields, setHiddenFields] = useState(new Set())
   const [copied, setCopied] = useState(false)
 
   const matches = useMemo(() => {
@@ -38,7 +38,7 @@ export default function ChallengeBox({ index }) {
   }
 
   const toggle = (key) =>
-    setVisible((v) => {
+    setHiddenFields((v) => {
       const next = new Set(v)
       if (next.has(key)) next.delete(key)
       else next.add(key)
@@ -49,12 +49,12 @@ export default function ChallengeBox({ index }) {
     setOpen(false)
     setQuery('')
     setPicked(null)
-    setVisible(new Set())
+    setHiddenFields(new Set())
   }
 
   const copy = async () => {
-    const shown = FIELDS.map(([k]) => k).filter((k) => visible.has(k))
-    const url = `${location.origin}${location.pathname}?p=${picked.id}${shown.length ? `&open=${shown.join(',')}` : ''}`
+    const hide = FIELDS.map(([k]) => k).filter((k) => hiddenFields.has(k))
+    const url = `${location.origin}${location.pathname}?p=${picked.id}&hide=${hide.join(',')}`
     await navigator.clipboard.writeText(url)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -102,11 +102,11 @@ export default function ChallengeBox({ index }) {
           <p className="challenge-title">
             {picked.name} <span className="meta">{picked.position} · {years(picked)}</span>
           </p>
-          <p className="challenge-sub">Already unlocked for your friend</p>
+          <p className="challenge-sub">Hide from your friend</p>
           <div className="challenge-fields">
             {FIELDS.map(([key, label]) => (
               <label key={key}>
-                <input type="checkbox" checked={visible.has(key)} onChange={() => toggle(key)} />
+                <input type="checkbox" checked={hiddenFields.has(key)} onChange={() => toggle(key)} />
                 {label}
               </label>
             ))}
