@@ -1,5 +1,9 @@
 # SPEC — Guess Hockey Player
 
+## Vision long terme
+- Cibles : comptes utilisateurs, daily challenge avec classement, profil (équipes, saisons suivies) qui ajuste la difficulté, historique des parties.
+- Chaque choix d'architecture doit laisser la place à un backend plus tard (auth, scores, validation des réponses).
+
 ## Concept
 - Afficher la carrière d'un joueur (saisons, ligues, équipes, stats) sans son nom.
 - Le joueur devine qui c'est.
@@ -65,14 +69,23 @@
 - AdSense peut refuser un site avec peu de contenu textuel.
 - **Risque** : les données et photos viennent de la LNH ; les monétiser peut poser un problème de droits.
 
+## Navigation
+- Barre en haut, 4 sections avec leur URL (React Router) :
+  - `/play` : joueur au hasard (page par défaut).
+  - `/daily` : daily challenge (page « Coming soon » pour l'instant).
+  - `/challenge` : chercher un joueur et créer un lien.
+  - `/profile` : profil (page « Coming soon » pour l'instant).
+- `/c/<code>` : jouer un challenge reçu.
+- **Hébergement** : site statique avec routes côté client → prévoir un fallback vers `index.html` (ex. `404.html` sur GitHub Pages).
+
 ## App (hors pipeline)
 - Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
 - Aucune règle de difficulté figée dans les données.
 - **Challenge entre amis** : flux principal = on pense à un joueur (« ah oui, lui ! »), on le cherche par son nom, puis on l'envoie à un ami.
   1. Page/mode « Create a challenge » : recherche par nom dans l'index (homonymes distingués par position et années).
   2. Choix des champs à cacher à l'ami (tout est visible par défaut).
-  3. Copie du lien `?p=<id>&hide=<champs>`.
-  - Fait : les 3 étapes dans le panneau (sans aperçu de la fiche). Reste : accès sur mobile.
+  3. Copie du lien `/c/<code>` : code court encodé (ID + champs masqués + somme de contrôle). Un lien modifié à la main est refusé. Pas une vraie sécurité : le nom reste lisible dans le navigateur.
+  - Fait : page `/challenge` complète.
 - **Bio masquée par défaut** : position, tir, taille, poids, naissance, repêchage. Chaque champ se débloque pendant la partie ; le nombre de déblocages s'affiche au score.
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
 
@@ -100,5 +113,4 @@
 ## Questions ouvertes
 - Pubs : nom de domaine, et vérifier les conditions d'utilisation de la LNH (données et photos) avant de monétiser.
 - Table de normalisation des ligues : à construire après le scrape complet (liste de toutes les valeurs brutes).
-- Lien de challenge : ID visible ou encodé (anti-spoil léger) ?
 - Modes de jeu et niveaux de difficulté.

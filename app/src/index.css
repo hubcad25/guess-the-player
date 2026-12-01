@@ -26,22 +26,108 @@ body {
 main {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 28px 16px 64px;
+  padding: 24px 16px 64px;
 }
 
-.site-head h1 {
+/* En-tête et navigation */
+.site-head {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 16px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--ink);
+}
+
+.brand {
   font-family: var(--cond);
   font-weight: 700;
-  font-size: 44px;
+  font-size: 34px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  margin: 0 0 20px;
+  color: var(--accent);
+  text-decoration: none;
+  padding-bottom: 8px;
+}
+
+.site-head nav {
+  display: flex;
+  gap: 4px;
+}
+
+.site-head nav a {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 12px 8px;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -3px;
+}
+
+.site-head nav a:hover {
   color: var(--accent);
 }
 
-.site-head p {
-  margin: 2px 0 20px;
+.site-head nav a.active {
+  border-bottom-color: var(--accent);
+}
+
+/* Pages simples */
+.page {
+  max-width: 640px;
+}
+
+.page-title {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 32px;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.page a {
+  color: var(--accent);
+}
+
+.muted {
   color: var(--ink-soft);
+}
+
+.field-label {
+  display: block;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 18px 0 6px;
+}
+
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+}
+
+.picked {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.challenge-page .row input {
+  font-size: 13px;
 }
 
 .loading {
@@ -275,20 +361,12 @@ button.unlock:hover {
   color: var(--card);
 }
 
-/* Challenge : choix des champs visibles pour l'ami */
-.challenge-box {
-  margin-top: 16px;
-  border-top: 1px dotted var(--rule);
-  padding-top: 10px;
-}
-
-.challenge-box input:not([type]) {
-  width: 100%;
-  font-size: 14px;
-  padding: 8px 10px;
-}
-
+/* Page Challenge */
 .challenge-results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -334,38 +412,16 @@ button.unlock:hover {
   color: var(--card);
 }
 
-.challenge-sub {
-  margin: 0 0 6px;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-.challenge-title {
-  display: block;
-  margin: 0 0 6px;
-  font-family: var(--cond);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 .challenge-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 12px;
-  margin-bottom: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 12px;
 }
 
-.panel .challenge-fields label {
+.challenge-fields label {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  margin: 0;
-  font-size: 13px;
   cursor: pointer;
 }
 
@@ -402,12 +458,6 @@ button.unlock:hover {
 
 .panel .row {
   flex-direction: column;
-}
-
-.challenge {
-  width: 100%;
-  margin-top: 16px;
-  font-size: 15px;
 }
 
 .panel label {
@@ -581,8 +631,7 @@ button.link:hover {
   .panel .row {
     flex-direction: row;
   }
-  .panel label,
-  .challenge {
+  .panel label {
     display: none;
   }
   .suggestions {

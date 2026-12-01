@@ -5,7 +5,7 @@ export const norm = (s) =>
 
 const MAX = 8
 
-export default function GuessInput({ names, value, onChange, onSubmit }) {
+export default function GuessInput({ names, value, onChange }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
 
