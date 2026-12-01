@@ -119,7 +119,7 @@ export default function App() {
               </ul>
             )}
 
-            <ChallengeBox key={player.id} playerId={player.id} />
+            <ChallengeBox index={index} />
           </aside>
         </div>
       )}

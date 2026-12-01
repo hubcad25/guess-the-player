@@ -282,7 +282,64 @@ button.unlock:hover {
   padding-top: 10px;
 }
 
+.challenge-box input:not([type]) {
+  width: 100%;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+.challenge-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-top: none;
+}
+
+.challenge-results button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  color: var(--ink);
+  border: none;
+  border-top: 1px dotted var(--rule);
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.challenge-results button:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.meta {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.challenge-results button:hover .meta {
+  color: var(--card);
+}
+
+.challenge-sub {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
 .challenge-title {
+  display: block;
   margin: 0 0 6px;
   font-family: var(--cond);
   font-weight: 600;
