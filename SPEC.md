@@ -109,7 +109,7 @@
 ## App (hors pipeline)
 - **Challenge entre amis** : flux principal = on pense à un joueur (« ah oui, lui ! »), on le cherche par son nom, puis on l'envoie à un ami.
   1. Page/mode « Create a challenge » : recherche par nom dans l'index (homonymes distingués par position et années).
-  2. Choix des champs à cacher à l'ami (tout est visible par défaut).
+  2. Choix des champs à cacher : tuiles cliquables montrant la vraie valeur (Position : Center…), tuile en pointillé « Hidden » quand cachée ; « Show all » / « Hide all ». Tout est visible par défaut.
   3. Copie du lien `/c/<code>` : code court encodé (ID + champs masqués + somme de contrôle). Un lien modifié à la main est refusé. Pas une vraie sécurité : le nom reste lisible dans le navigateur.
   - Fait : page `/challenge` complète.
 - **Bio masquée par défaut** : position, tir, taille, poids, naissance, repêchage. Chaque champ se débloque pendant la partie ; le nombre de déblocages s'affiche au score.

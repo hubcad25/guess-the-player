@@ -12,7 +12,7 @@ export const FIELDS = [
   ['draft', 'Draft'],
 ]
 
-function bioValues(player) {
+export function bioValues(player) {
   const born = [player.birthCity, player.birthStateProvince, player.birthCountry].filter(Boolean).join(', ')
   return {
     pos: fmtPosition(player.position),
