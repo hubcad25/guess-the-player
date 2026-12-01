@@ -2,7 +2,7 @@
 
 1. Rafraîchit la liste des joueurs (attrape les nouveaux joueurs LNH).
 2. Scrape les fiches manquantes et re-scrape les joueurs actifs.
-3. Reconstruit l'index (et récupère logos / trophées s'ils manquent).
+3. Reconstruit l'index (et récupère les logos s'ils manquent).
 
 Usage : python pipeline/update.py [--dry-run]
 """
@@ -44,10 +44,9 @@ def main():
         json.dump(missing + active, f)
     run("scrape.py", f.name, "--force")
     run("build_index.py")
-    # Logos et trophées : changent rarement, récupérés seulement s'ils manquent.
-    for script, out in (("team_logos.py", "team_logos.json"), ("trophies.py", "trophies.json")):
-        if not (DATA / out).exists():
-            run(script)
+    # Logos : changent rarement, récupérés seulement s'ils manquent.
+    if not (DATA / "team_logos.json").exists():
+        run("team_logos.py")
 
 
 if __name__ == "__main__":

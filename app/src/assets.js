@@ -5,11 +5,14 @@ export const AssetsContext = createContext({ logos: {}, trophies: {} })
 
 export const useAssets = () => useContext(AssetsContext)
 
+const getJson = (url) =>
+  fetch(url)
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+
+// Logos : données (branche `data`). Trophées : images détourées livrées avec l'app.
 export const loadAssets = () =>
-  Promise.all(
-    ['team_logos', 'trophies'].map((name) =>
-      fetch(`/data/${name}.json`)
-        .then((r) => (r.ok ? r.json() : {}))
-        .catch(() => ({})),
-    ),
-  ).then(([logos, trophies]) => ({ logos, trophies }))
+  Promise.all([getJson('/data/team_logos.json'), getJson('/trophies/trophies.json')]).then(([logos, trophies]) => ({
+    logos,
+    trophies,
+  }))
