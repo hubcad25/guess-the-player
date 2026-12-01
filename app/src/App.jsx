@@ -54,7 +54,7 @@ export default function App() {
               <Route path="/" element={<DailyPage index={index} />} />
               <Route path="/c/:code" element={<ChallengePlayPage index={index} />} />
               <Route path="/challenge" element={<ChallengePage index={index} />} />
-              <Route path="/player/:id" element={<PlayerPage />} />
+              <Route path="/player/:id" element={<PlayerPage index={index} />} />
               <Route path="/daily" element={<Navigate to="/" replace />} />
               <Route
                 path="/profile"

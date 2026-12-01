@@ -100,8 +100,9 @@ export function ChallengePlayPage({ index }) {
 }
 
 // Fiche complète d'un joueur (trouvé par la recherche), nom visible.
-export function PlayerPage() {
+export function PlayerPage({ index }) {
   const { id } = useParams()
+  const difficulty = index.find((p) => p.id === Number(id))?.difficulty
   const [player, setPlayer] = useState(null)
 
   useEffect(() => {
@@ -119,6 +120,9 @@ export function PlayerPage() {
 
   return (
     <div className="player-page">
+      <p className="difficulty-line page-difficulty">
+        <Difficulty value={difficulty} />
+      </p>
       <Card player={player} revealed hidden={new Set()} />
       <Link className="button" to={`/challenge?player=${player.id}`}>
         Challenge a friend with this player
