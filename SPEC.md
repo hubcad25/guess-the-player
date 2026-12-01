@@ -29,6 +29,13 @@
 4. **Mise à jour** : quotidienne, toute l'année, via GitHub Action.
    - Re-scrape seulement les joueurs `isActive = true`.
 
+## Automatisation (GitHub Actions)
+- `pipeline/update.py` : liste des joueurs → fiches manquantes + joueurs actifs (`--force`) → index.
+- `.github/workflows/update-data.yml` : tous les jours à 9 h UTC, lance `update.py` et réécrit la branche `data` (un seul commit, force-push).
+- `.github/workflows/deploy.yml` : à chaque push sur `main` ou après une mise à jour réussie, build de l'app + copie de `data/` + publication sur GitHub Pages (`404.html` = `index.html` pour les routes).
+- **Bootstrap** : la branche `data` est poussée une première fois depuis le scrape complet local.
+- **À régler** : sur GitHub Pages sans domaine perso, le site vit sous `/<repo>/` ; l'app utilise des chemins absolus (`/data/...`), donc il faut soit un domaine perso, soit configurer un `base` Vite + `basename` du routeur.
+
 ## Stockage
 - Branche git `data` séparée, réécrite à chaque mise à jour, sans historique.
 - Fichiers JSON statiques : `index.json` + un fichier par joueur.

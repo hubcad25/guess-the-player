@@ -18,7 +18,7 @@ PARAMS = {
     "isGame": "false",
     "limit": PAGE,
     "sort": json.dumps([{"property": "playerId", "direction": "ASC"}]),
-    "cayenneExp": "gameTypeId=2 and seasonId>=19171918 and seasonId<=20262027",
+    "cayenneExp": "gameTypeId=2 and seasonId>=19171918",  # pas de borne haute : inclut la saison en cours
 }
 
 

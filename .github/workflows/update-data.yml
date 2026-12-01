@@ -1,0 +1,45 @@
+# Mise à jour quotidienne des données : nouveaux joueurs + joueurs actifs.
+# Résultat publié sur la branche `data`, réécrite à chaque fois (un seul commit, sans historique).
+name: Update data
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 9 h UTC, après les matchs de la veille
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Récupérer la branche data
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Mettre à jour les fiches et l'index
+        run: python pipeline/update.py
+
+      - name: Publier sur la branche data (sans historique)
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan fresh
+          git add -A
+          git commit -q -m "Données du $(date -u +%F)"
+          git push --force origin fresh:data
