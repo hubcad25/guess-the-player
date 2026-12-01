@@ -315,16 +315,24 @@ main {
   object-fit: contain;
 }
 
+/* Les photos de trophées ont un fond noir : on les assume comme petites tuiles noires. */
+.trophy-icon,
+.trophy-img {
+  flex: none;
+  background: #000;
+  object-fit: contain;
+}
+
 .trophy-icon {
+  width: 18px;
   height: 22px;
-  width: auto;
-  mix-blend-mode: multiply;
+  padding: 1px;
 }
 
 .trophy-img {
+  width: 30px;
   height: 40px;
-  width: auto;
-  mix-blend-mode: multiply;
+  padding: 2px;
 }
 
 .stats tfoot td {
