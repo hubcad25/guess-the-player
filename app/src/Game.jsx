@@ -7,13 +7,19 @@ export const allHidden = () => new Set(FIELDS.map(([k]) => k))
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
 // Une partie : deviner un joueur. `onNext` absent = pas de bouton « Next player ».
-export default function Game({ index, playerId, initialHidden, onNext, nextLabel = 'Next player' }) {
+// `saved` + `onSave` : reprendre une partie (essais, déblocages, résultat) après un rafraîchissement.
+// `children` : contenu ajouté au bas du panneau.
+export default function Game({ index, playerId, initialHidden, onNext, nextLabel = 'Next player', saved, onSave, children }) {
   const [player, setPlayer] = useState(null)
   const [guess, setGuess] = useState('')
-  const [misses, setMisses] = useState([])
-  const [result, setResult] = useState(null) // null | 'won' | 'lost'
-  const [hidden, setHidden] = useState(() => initialHidden ?? allHidden())
-  const [unlocks, setUnlocks] = useState(0)
+  const [misses, setMisses] = useState(saved?.misses ?? [])
+  const [result, setResult] = useState(saved?.result ?? null) // null | 'won' | 'lost'
+  const [hidden, setHidden] = useState(() => (saved ? new Set(saved.hidden) : (initialHidden ?? allHidden())))
+  const [unlocks, setUnlocks] = useState(saved?.unlocks ?? 0)
+
+  useEffect(() => {
+    onSave?.({ misses, result, unlocks, hidden: [...hidden] })
+  }, [misses, result, unlocks, hidden]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     let cancelled = false
@@ -87,6 +93,7 @@ export default function Game({ index, playerId, initialHidden, onNext, nextLabel
             ))}
           </ul>
         )}
+        {children}
       </aside>
     </div>
   )

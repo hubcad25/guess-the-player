@@ -132,6 +132,21 @@ main {
   color: inherit;
 }
 
+/* Daily */
+.daily-head {
+  margin: 0 0 12px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.daily-next {
+  margin: 12px 0 0;
+}
+
 /* Pages simples */
 .page {
   max-width: 640px;

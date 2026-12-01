@@ -45,6 +45,7 @@ def main():
     run("scrape.py", f.name, "--force")
     run("build_index.py")
     run("team_logos.py")  # saison en cours + logos manquants
+    run("daily.py")  # ajoute les jours manquants du calendrier Daily (les jours publiés ne changent pas)
 
 
 if __name__ == "__main__":

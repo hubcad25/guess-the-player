@@ -125,9 +125,10 @@
 - **Stockage** : localStorage au début (aucun compte). Lié à un compte seulement si le backend du daily challenge existe.
 - **Impact sur l'index** : il faut savoir quand un joueur était avec chaque équipe, donc ajouter les paires équipe LNH + saisons (ex. `[{"team": "PIT", "from": 2005, "to": 2011}]`) au lieu de la simple liste `nhlTeams`.
 
-## Daily challenge (à venir)
+## Daily challenge
 - Même joueur pour tout le monde chaque jour, et classement contre les autres joueurs du jour.
-- **Choix du joueur du jour** : liste planifiée à l'avance dans la branche `data` (ex. `daily/2026-12-01.json`), pas de serveur requis.
+- **Choix du joueur du jour** : `pipeline/daily.py` → `data/daily.json` ({date: id}), jours ajoutés jusqu'à J+60, dates publiées jamais modifiées, tirage déterministe, pas de répétition sur 3 ans. Tranches de difficulté par jour (lundi 0-15 → dimanche 75-90). Repli provisoire sur les matchs LNH tant que le score de difficulté n'existe pas. **À régénérer une fois la difficulté calculée, avant la mise en ligne.**
+- **Fait (V1, sans backend)** : page d'accueil `/`, « Daily #N · jour », date en heure de l'Est, partie gardée dans le navigateur (rafraîchir ne réinitialise ni les essais ni les déblocages), une seule partie par jour, « Next player in X h ».
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.

@@ -47,7 +47,7 @@ jobs:
           rm public/data # lien symbolique du dev local ; les données sont copiées après le build
           npm run build
           mkdir dist/data
-          cp -r ../data/index.json ../data/team_logos.json ../data/leagues.json ../data/logos ../data/players dist/data/
+          cp -r ../data/index.json ../data/team_logos.json ../data/leagues.json ../data/daily.json ../data/logos ../data/players dist/data/
           cp dist/index.html dist/404.html # routes côté client
 
       - uses: actions/upload-pages-artifact@v3
