@@ -31,7 +31,7 @@
 
 ## Automatisation (GitHub Actions)
 - `pipeline/update.py` : liste des joueurs → fiches manquantes + joueurs actifs (`--force`) → index.
-- `pipeline/team_logos.py` → `data/team_logos.json` (nom du logo de l'époque par saison et par équipe, d'après le classement de fin de saison) + `data/logos/*.svg` (hébergés chez nous, allégés). `update.py` recalcule la saison en cours et télécharge les logos manquants. `pipeline/trophies.py` → `app/public/trophies/` : images des trophées détourées (fond noir retiré), livrées avec l'app (lancé à la main, rarement).
+- `pipeline/team_logos.py` → `data/team_logos.json` (nom du logo de l'époque par saison et par équipe, d'après le classement de fin de saison) + `data/logos/*.svg` (hébergés chez nous, allégés). `update.py` recalcule la saison en cours et télécharge les logos manquants. `pipeline/trophies.py` → `app/public/trophies/` : images des trophées détourées (fond noir retiré), livrées avec l'app (lancé à la main, rarement). Coupe Stanley : photo Wikimedia Commons déjà transparente (CC BY 3.0, crédit dans le pied de page).
 - `.github/workflows/update-data.yml` : tous les jours à 9 h UTC, lance `update.py` et réécrit la branche `data` (un seul commit, force-push).
 - `.github/workflows/deploy.yml` : à chaque push sur `main` ou après une mise à jour réussie, build de l'app + copie de `data/` + publication sur GitHub Pages (`404.html` = `index.html` pour les routes).
 - **Bootstrap** : la branche `data` est poussée une première fois depuis le scrape complet local.

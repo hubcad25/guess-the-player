@@ -69,6 +69,11 @@ export default function App() {
             </Routes>
           )}
         </main>
+
+        <footer className="site-foot">
+          Stats and logos: NHL. Stanley Cup photo: Alexey Chernyadyev, edited by J.delanoy,{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Stanley_Cup_no_background.png">CC BY 3.0</a>.
+        </footer>
       </BrowserRouter>
     </AssetsContext.Provider>
   )

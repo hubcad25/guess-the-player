@@ -31,6 +31,10 @@ BAND = 2  # largeur de la bande de bord adoucie (px)
 SILVER_BLACK = 85  # le noir pur du métal devient ce gris (0-255) : l'argent ne reflète plus le studio noir
 SILVER_GAMMA = 0.8  # < 1 : éclaircit aussi un peu les tons moyens
 SILVER_CHROMA = 20  # écart max entre canaux (0-255) pour qu'un pixel soit traité comme du métal gris
+# Images déjà transparentes et sous licence libre, utilisées à la place de la photo LNH (crédit affiché sur le site).
+OVERRIDES = {
+    "Stanley Cup": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Stanley_Cup_no_background.png",
+}
 MIN_PART = 0.0002  # fragment opaque plus petit que 0,02 % de l'image (poussière) : retiré
 
 
@@ -74,6 +78,13 @@ def cutout(data):
     return out
 
 
+def resize_only(data):
+    out = Image.open(io.BytesIO(data)).convert("RGBA")
+    out = out.crop(out.getchannel("A").getbbox())
+    out.thumbnail((HEIGHT * 2, HEIGHT), Image.LANCZOS)
+    return out
+
+
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -86,7 +97,8 @@ def main():
         if not url:
             continue
         file = f"{slug(name)}.png"
-        cutout(get(url)).save(OUT / file, optimize=True)
+        image = resize_only(get(OVERRIDES[name])) if name in OVERRIDES else cutout(get(url))
+        image.save(OUT / file, optimize=True)
         trophies[name] = f"/trophies/{file}"
         print(name, flush=True)
     (OUT / "trophies.json").write_text(json.dumps(trophies, ensure_ascii=False))
