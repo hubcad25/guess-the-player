@@ -69,7 +69,7 @@
 - Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
 - Aucune règle de difficulté figée dans les données.
 - **Challenge entre amis** : chercher un joueur, puis partager un lien qui ouvre sa fiche à deviner.
-  - Fait : bouton « Challenge a friend » qui copie le lien `?p=<id>`. Reste : la recherche d'un joueur précis.
+  - Fait : « Challenge a friend » ouvre un choix des champs que l'ami verra déjà débloqués, puis copie `?p=<id>&open=<champs>`. Reste : la recherche d'un joueur précis.
 - **Bio masquée par défaut** : position, tir, taille, poids, naissance, repêchage. Chaque champ se débloque pendant la partie ; le nombre de déblocages s'affiche au score.
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
 

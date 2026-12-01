@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Card, { FIELDS } from './Card'
+import ChallengeBox from './ChallengeBox'
 import GuessInput, { norm } from './GuessInput'
 
 function pickId(index, exclude) {
@@ -9,6 +10,9 @@ function pickId(index, exclude) {
 
 const params = new URLSearchParams(location.search)
 const allHidden = () => new Set(FIELDS.map(([k]) => k))
+// Lien de challenge : `open=` liste les champs laissés visibles par l'ami.
+const openFromUrl = (params.get('open') ?? '').split(',')
+const initialHidden = () => new Set([...allHidden()].filter((k) => !openFromUrl.includes(k)))
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
@@ -19,9 +23,8 @@ export default function App() {
   const [guess, setGuess] = useState('')
   const [misses, setMisses] = useState([])
   const [result, setResult] = useState(null) // null | 'won' | 'lost'
-  const [hidden, setHidden] = useState(allHidden)
+  const [hidden, setHidden] = useState(initialHidden)
   const [unlocks, setUnlocks] = useState(0)
-  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     fetch('/data/index.json')
@@ -68,14 +71,7 @@ export default function App() {
     setUnlocks(0)
     setHidden(allHidden())
     setGuess('')
-    setCopied(false)
     history.replaceState(null, '', location.pathname)
-  }
-
-  const challenge = async () => {
-    await navigator.clipboard.writeText(`${location.origin}${location.pathname}?p=${player.id}`)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
   }
 
   return (
@@ -123,9 +119,7 @@ export default function App() {
               </ul>
             )}
 
-            <button type="button" className="ghost challenge" onClick={challenge}>
-              {copied ? 'Link copied' : 'Challenge a friend'}
-            </button>
+            <ChallengeBox key={player.id} playerId={player.id} />
           </aside>
         </div>
       )}

@@ -275,6 +275,46 @@ button.unlock:hover {
   color: var(--card);
 }
 
+/* Challenge : choix des champs visibles pour l'ami */
+.challenge-box {
+  margin-top: 16px;
+  border-top: 1px dotted var(--rule);
+  padding-top: 10px;
+}
+
+.challenge-title {
+  margin: 0 0 6px;
+  font-family: var(--cond);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.challenge-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.panel .challenge-fields label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.challenge-fields input {
+  flex: none;
+  accent-color: var(--ink);
+}
+
 .score {
   display: block;
   font-family: var(--mono);
