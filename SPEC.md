@@ -78,18 +78,33 @@
 - **Risque** : les données et photos viennent de la LNH ; les monétiser peut poser un problème de droits.
 
 ## Navigation
-- Barre en haut, 4 sections avec leur URL (React Router) :
-  - `/play` : joueur au hasard (page par défaut).
-  - `/daily` : daily challenge (page « Coming soon » pour l'instant).
+- Barre en haut, sections avec leur URL (React Router) :
+  - `/` : Daily (page d'accueil).
   - `/challenge` : chercher un joueur et créer un lien.
-  - `/profile` : profil (page « Coming soon » pour l'instant).
+  - `/profile` : profil (V1.5).
+  - `/play` (joueur au hasard) : retiré de la V1.
 - `/c/<code>` : jouer un challenge reçu.
 - **Recherche** dans l'en-tête (clavier ↑ ↓ Entrée) → `/player/<id>` : fiche complète avec le nom, et bouton « Challenge a friend with this player » (`/challenge?player=<id>`).
 - **Hébergement** : site statique avec routes côté client → prévoir un fallback vers `index.html` (ex. `404.html` sur GitHub Pages).
 
+## Portée des versions
+- **V1** : Daily (page d'accueil) + Challenge a friend. Pas de mode « Play » au hasard.
+- **V1.5** : Profil (difficulté personnalisée).
+- **Plus tard, selon le trafic** : séries de joueurs avec score, classements, comptes.
+
+## Difficulté
+- **Score continu 0-100 par joueur** (100 = très difficile), calculé dans le pipeline et stocké dans l'index. Pas de paliers arbitraires.
+- **Couche commune : notoriété**, combinaison pondérée (poids à régler sur les vraies données) de :
+  - **Vues Wikipédia** (anglais) sur les 12 derniers mois : mesure réelle de qui le public connaît. Lien joueur → article via Wikidata (propriété P3522 « NHL.com player ID ») ; 8 784 / 8 823 joueurs ont un article. API : `wikimedia.org/api/rest_v1/metrics/pageviews/per-article/...`.
+  - **Carrière LNH** : matchs, points (victoires pour les gardiens), trophées, Temple, Top 100.
+  - **Récence** : à carrière égale, un joueur récent est plus facile qu'un ancien (ex. un joueur moyen de 2026 < un joueur moyen de 2005). Fonction décroissante des années depuis la dernière saison LNH.
+- **Couche perso : familiarité (V1.5, profil)** : un joueur passé par une équipe suivie pendant des saisons suivies devient plus facile, pondéré par les matchs joués avec cette équipe à ces années-là.
+- **Usage** :
+  - Daily : choisi sur la notoriété seule (scores comparables entre joueurs) ; difficulté croissante dans la semaine (lundi facile → dimanche difficile).
+  - Challenge a friend : affiche la difficulté du joueur choisi (ex. « 72/100 »).
+- Pipeline : `pipeline/notoriety.py` → `data/notoriety.json` (vues Wikipédia), rafraîchi chaque semaine ; `build_index.py` calcule le score.
+
 ## App (hors pipeline)
-- Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
-- Aucune règle de difficulté figée dans les données.
 - **Challenge entre amis** : flux principal = on pense à un joueur (« ah oui, lui ! »), on le cherche par son nom, puis on l'envoie à un ami.
   1. Page/mode « Create a challenge » : recherche par nom dans l'index (homonymes distingués par position et années).
   2. Choix des champs à cacher à l'ami (tout est visible par défaut).
@@ -97,6 +112,11 @@
   - Fait : page `/challenge` complète.
 - **Bio masquée par défaut** : position, tir, taille, poids, naissance, repêchage. Chaque champ se débloque pendant la partie ; le nombre de déblocages s'affiche au score.
 - **Révélation** : la carte garde la carrière et ajoute en haut la photo, le nom, le numéro et les trophées.
+- **Échanges en cours de saison** : saison écrite une seule fois pour les équipes de la même saison et ligue, puis une ligne discrète « N teams total ».
+  - Gardiens : la moyenne et le % d'arrêts du total exigent buts accordés, tirs reçus et temps de jeu par équipe (`goalsAgainst`, `shotsAgainst`, `timeOnIce`), maintenant gardés par `scrape.py`. **À faire après le scrape complet : re-scraper les ~900 gardiens** (`--force`, ~15 min).
+- **Coupe Memorial** : pas une ligne à part ; ligne « Memorial Cup » (séries seulement) sous la saison junior de la même équipe.
+- **Familles de ligues** (pastille pleine de la couleur du niveau, sans légende : le libellé apparaît au survol) : NHL, Major pro (WHA, NHA, PCHA), Minor pro, Major junior, College, Europe, Junior / amateur. Première version par règles dans `app/src/leagues.js` (sigles ambigus selon l'époque : WHL, WCHL, NAHL, AHA) ; à remplacer par la table de normalisation.
+- Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
 
 ## Profil joueur (à venir)
 - Le joueur décrit ce qu'il connaît : équipes préférées, saisons suivies et à quel point (ex. 2005-2015 « beaucoup »), ligues suivies (junior, NCAA, Europe).
@@ -110,11 +130,6 @@
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.
-- **Échanges en cours de saison** : saison écrite une seule fois pour les équipes de la même saison et ligue, puis une ligne discrète « N teams total ».
-  - Gardiens : la moyenne et le % d'arrêts du total exigent buts accordés, tirs reçus et temps de jeu par équipe (`goalsAgainst`, `shotsAgainst`, `timeOnIce`), maintenant gardés par `scrape.py`. **À faire après le scrape complet : re-scraper les ~900 gardiens** (`--force`, ~15 min).
-- **Coupe Memorial** : pas une ligne à part ; ligne « Memorial Cup » (séries seulement) sous la saison junior de la même équipe.
-- **Familles de ligues** (pastille pleine de la couleur du niveau, sans légende : le libellé apparaît au survol) : NHL, Major pro (WHA, NHA, PCHA), Minor pro, Major junior, College, Europe, Junior / amateur. Première version par règles dans `app/src/leagues.js` (sigles ambigus selon l'époque : WHL, WCHL, NAHL, AHA) ; à remplacer par la table de normalisation.
-- Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
 
 ## Ordre de réalisation
 1. **Scrape échantillon** : ~50 joueurs variés (vedette, obscur, gardien, ancien, actif) pour valider le format des fiches et de l'index.
@@ -126,4 +141,4 @@
 ## Questions ouvertes
 - Pubs : nom de domaine, et vérifier les conditions d'utilisation de la LNH (données et photos) avant de monétiser.
 - Table de normalisation des ligues : à construire après le scrape complet (liste de toutes les valeurs brutes).
-- Modes de jeu et niveaux de difficulté.
+- Poids exacts du score de difficulté (notoriété / carrière / récence).
