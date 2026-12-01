@@ -2,23 +2,31 @@
 
 Usage : python pipeline/trophies.py
 Produit app/public/trophies/<slug>.png et app/public/trophies/trophies.json ({"Stanley Cup": "/trophies/stanley-cup.png", ...}).
-Les photos d'origine sont sur fond noir : on retire le noir relié aux bords (remplissage depuis les bords),
-pour ne pas trouer les reflets sombres à l'intérieur du trophée.
+
+Les photos d'origine sont sur fond noir. Détourage :
+1. Zone de fond = pixels très sombres reliés aux bords (les reflets sombres à l'intérieur du trophée restent opaques).
+2. Sur une bande étroite autour du fond, transparence progressive selon la luminosité, puis on retire
+   le noir mélangé (couleur / alpha) : bord net, sans liseré sombre.
+3. Les petits fragments isolés (poussières, reflets du socle) sont retirés.
 """
 import io
 import json
 import re
 import urllib.request
-from collections import deque
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
+from scipy import ndimage
 
 URL = "https://records.nhl.com/site/api/trophy"
 OUT = Path(__file__).resolve().parent.parent / "app" / "public" / "trophies"
 HEIGHT = 160  # px, assez pour un affichage net à 40 px en écran haute densité
-DARK = 22  # luminosité max considérée comme fond
+DARK = 22  # canal le plus clair <= DARK et relié aux bords : fond
+FLOOR = 10  # sur la bande de bord : sous ce seuil, transparent
+CEIL = 60  # sur la bande de bord : au-dessus, opaque ; entre les deux, progressif
+BAND = 2  # largeur de la bande de bord adoucie (px)
+MIN_PART = 0.0002  # fragment opaque plus petit que 0,02 % de l'image (poussière) : retiré
 
 
 def get(url):
@@ -27,40 +35,30 @@ def get(url):
         return r.read()
 
 
-def background_mask(gray):
-    """Pixels sombres reliés aux bords de l'image."""
-    h, w = gray.shape
-    dark = gray <= DARK
-    bg = np.zeros_like(dark)
-    q = deque()
-    for y in range(h):
-        for x in (0, w - 1):
-            if dark[y, x] and not bg[y, x]:
-                bg[y, x] = True
-                q.append((y, x))
-    for x in range(w):
-        for y in (0, h - 1):
-            if dark[y, x] and not bg[y, x]:
-                bg[y, x] = True
-                q.append((y, x))
-    while q:
-        y, x = q.popleft()
-        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-            if 0 <= ny < h and 0 <= nx < w and dark[ny, nx] and not bg[ny, nx]:
-                bg[ny, nx] = True
-                q.append((ny, nx))
-    return bg
-
-
 def cutout(data):
-    img = Image.open(io.BytesIO(data)).convert("RGB")
-    gray = np.asarray(img.convert("L"))
-    alpha = Image.fromarray(np.where(background_mask(gray), 0, 255).astype(np.uint8))
-    alpha = alpha.filter(ImageFilter.GaussianBlur(1))  # bord adouci
-    out = img.convert("RGBA")
-    out.putalpha(alpha)
-    out = out.crop(alpha.getbbox())
-    out.thumbnail((HEIGHT * 2, HEIGHT))
+    rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(np.float32)
+    peak = rgb.max(axis=2)
+
+    # 1. Zone de fond : très sombre et reliée aux bords
+    labels, _ = ndimage.label(peak <= DARK)
+    edge = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+    bg = np.isin(labels, edge[edge > 0])
+
+    # 2. Bande de bord : transparence progressive + retrait du noir mélangé
+    band = ndimage.binary_dilation(bg, iterations=BAND) & (peak < CEIL)
+    alpha = np.where(bg, 0.0, 1.0)
+    alpha[band] = np.clip((peak[band] - FLOOR) / (CEIL - FLOOR), 0, 1)
+    rgb = np.where(band[..., None], np.clip(rgb / np.maximum(alpha, 1e-3)[..., None], 0, 255), rgb)
+
+    # 3. Retrait des petits fragments isolés (on garde aussi le bord semi-transparent des parties gardées)
+    parts, n = ndimage.label(alpha > 0.5)
+    sizes = ndimage.sum_labels(np.ones_like(alpha), parts, range(1, n + 1))
+    keep = np.isin(parts, 1 + np.flatnonzero(sizes >= MIN_PART * alpha.size))
+    alpha = np.where(ndimage.binary_dilation(keep, iterations=2), alpha, 0)
+
+    out = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA")
+    out = out.crop(out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    out.thumbnail((HEIGHT * 2, HEIGHT), Image.LANCZOS)
     return out
 
 
