@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useAssets } from './assets'
 import { FAMILIES, leagueFamily } from './leagues'
 import Trophy from './Trophy'
@@ -42,13 +43,25 @@ function trophiesByRow(lines, awards) {
   return byRow
 }
 
+// Âge au 15 septembre de la saison : sous 16 ans, c'est du hockey mineur (bantam, peewee, midget…).
+const YOUTH_AGE = 16
+const ageAt = (birthDate, season) => {
+  if (!birthDate) return null
+  const start = new Date(`${Math.floor(season / 10000)}-09-15`)
+  return (start - new Date(birthDate)) / (365.25 * 24 * 3600 * 1000)
+}
+
 export default function StatsTable({ player }) {
+  const [showYouth, setShowYouth] = useState(false)
   const { logos, leagues } = useAssets()
   const family = (r) => leagueFamily(leagues, r.league, r.season)
   const goalie = player.position === 'G'
   const regCols = goalie ? GOALIE : [...SKATER, ...SKATER_EXTRA]
   const poCols = goalie ? GOALIE : SKATER
-  const rows = seasonRows(player.seasons)
+  const allRows = seasonRows(player.seasons)
+  const isYouth = (r) => r.league !== 'NHL' && ageAt(player.birthDate, r.season) < YOUTH_AGE
+  const youthCount = new Set(allRows.filter(isYouth).map((r) => r.season)).size
+  const rows = showYouth ? allRows : allRows.filter((r) => !isYouth(r))
   const sumKeys = goalie ? ['gamesPlayed', 'wins', 'losses', 'shutouts'] : ['gamesPlayed', 'goals', 'assists', 'points', 'pim', 'plusMinus']
   const totals = nhlTotals(rows, sumKeys)
   const lines = displayRows(rows, sumKeys)
@@ -139,6 +152,11 @@ export default function StatsTable({ player }) {
           </tfoot>
         )}
       </table>
+      {youthCount > 0 && (
+        <button type="button" className="link youth-toggle" onClick={() => setShowYouth((v) => !v)}>
+          {showYouth ? 'Hide youth hockey' : `Show youth hockey (${youthCount} ${youthCount > 1 ? 'seasons' : 'season'})`}
+        </button>
+      )}
     </div>
   )
 }
