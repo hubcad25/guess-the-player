@@ -346,6 +346,10 @@ main {
 }
 
 /* Noms d'équipe très longs (hockey mineur) : coupés, nom complet au survol */
+.season-short {
+  display: none;
+}
+
 .team-name {
   max-width: 210px;
   overflow: hidden;
@@ -832,7 +836,7 @@ button.link:hover {
     padding-bottom: 200px;
   }
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .panel {
     position: fixed;
@@ -865,8 +869,74 @@ button.link:hover {
 }
 
 @media (max-width: 600px) {
+  /* Bio sur 2 colonnes : libellés au-dessus des valeurs */
   .bio {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 14px;
+  }
+  .bio div {
+    flex-direction: column;
+    gap: 0;
+  }
+  /* Tableau allégé : saison régulière sans PUN ni +/- (ni D ni BL pour les gardiens), pas de séries */
+  .stats .c-pim,
+  .stats .c-plusMinus,
+  .stats .c-losses,
+  .stats .c-shutouts,
+  .stats .po,
+  .stats tr.group th:last-child,
+  .stats tr.cup {
+    display: none;
+  }
+  .stats {
+    font-size: 12px;
+  }
+  .stats td,
+  .stats th {
+    padding: 3px 3px;
+  }
+  .stats th {
+    font-size: 13px;
+  }
+  .team-name {
+    max-width: 76px;
+  }
+  .logo {
+    width: 16px;
+    height: 16px;
+  }
+  span.logo {
+    display: none;
+  }
+  .team-cell {
+    gap: 4px;
+  }
+  .season-full {
+    display: none;
+  }
+  .trophy-icon {
+    height: 16px;
+  }
+  .season-short {
+    display: inline;
+  }
+  .league {
+    min-width: 0;
+    max-width: 46px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 1px 3px;
+    font-size: 10.5px;
+  }
+  .face {
+    padding: 12px 10px;
+  }
+  .header-search {
+    max-width: none;
+    margin-left: 0;
+    min-width: 100%;
   }
   .face {
     padding: 14px;

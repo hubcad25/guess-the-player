@@ -21,9 +21,20 @@ const GOALIE = [
   ['shutouts', 'SO'],
 ]
 
+// Saison : « 2005-06 », ou « 05-06 » sur téléphone
+const Season = ({ season }) => {
+  const full = fmtSeason(season)
+  return (
+    <>
+      <span className="season-full">{full}</span>
+      <span className="season-short">{full.slice(2)}</span>
+    </>
+  )
+}
+
 function Cells({ stats, cols }) {
   return cols.map(([k, , digits]) => (
-    <td key={k} className="num">
+    <td key={k} className={`num c-${k}`}>
       {stats ? fmtNum(stats[k], digits) : ''}
     </td>
   ))
@@ -76,12 +87,19 @@ export default function StatsTable({ player }) {
           <tr>
             <th className="left">Season</th>
             <th className="left">Team</th>
-            <th className="left">League</th>
+            <th className="left">
+              <span className="season-full">League</span>
+              <span className="season-short">Lg</span>
+            </th>
             {regCols.map(([k, label]) => (
-              <th key={k}>{label}</th>
+              <th key={k} className={`c-${k}`}>
+                {label}
+              </th>
             ))}
             {poCols.map(([k, label], i) => (
-              <th key={k} className={i === 0 ? 'po-start' : ''}>{label}</th>
+              <th key={k} className={`po c-${k}${i === 0 ? ' po-start' : ''}`}>
+                {label}
+              </th>
             ))}
           </tr>
         </thead>
@@ -94,11 +112,11 @@ export default function StatsTable({ player }) {
                 .join(' ')}
             >
               {!multi ? (
-                <td className="left">{kind === 'row' ? fmtSeason(r.season) : ''}</td>
+                <td className="left">{kind === 'row' ? <Season season={r.season} /> : ''}</td>
               ) : (
                 first && (
                   <td className="left season-merged" rowSpan={span}>
-                    {fmtSeason(r.season)}
+                    <Season season={r.season} />
                   </td>
                 )
               )}
@@ -126,7 +144,7 @@ export default function StatsTable({ player }) {
               </td>
               <Cells stats={r.regular} cols={regCols} />
               {poCols.map(([k, , digits], j) => (
-                <td key={k} className={`num${j === 0 ? ' po-start' : ''}`}>
+                <td key={k} className={`num po c-${k}${j === 0 ? ' po-start' : ''}`}>
                   {r.playoffs ? fmtNum(r.playoffs[k], digits) : ''}
                 </td>
               ))}
@@ -138,10 +156,12 @@ export default function StatsTable({ player }) {
             <tr>
               <td className="left" colSpan={3}>NHL Totals</td>
               {regCols.map(([k]) => (
-                <td key={k} className="num">{totals.regular[k] ?? ''}</td>
+                <td key={k} className={`num c-${k}`}>
+                  {totals.regular[k] ?? ''}
+                </td>
               ))}
               {poCols.map(([k], j) => (
-                <td key={k} className={`num${j === 0 ? ' po-start' : ''}`}>
+                <td key={k} className={`num po c-${k}${j === 0 ? ' po-start' : ''}`}>
                   {totals.playoffs?.[k] ?? ''}
                 </td>
               ))}

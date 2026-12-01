@@ -69,6 +69,7 @@
 - À éviter : dégradés, emojis, cartes arrondies avec ombre, Inter partout.
 - **Langue** : toute l'interface est en anglais (trophées inclus).
 - **Panneau de réponse** toujours accessible : colonne fixe à droite sur grand écran, barre fixée en bas sur mobile.
+- **Téléphone** : pas de défilement horizontal ; bio sur 2 colonnes ; tableau réduit à saison courte (« 05-06 »), équipe abrégée, ligue, PJ/B/A/PTS (PJ/V/MOY/%ARR pour les gardiens), sans séries ni PUN/+/- ; barre de réponse fixée en bas.
 - **Tournois internationaux** (Mondiaux, JO, Mondial junior, etc.) retirés du tableau : ils révèlent le pays.
 
 ## Publicité (Google AdSense)
