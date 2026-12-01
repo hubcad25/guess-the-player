@@ -63,10 +63,13 @@ function Identity({ player }) {
           <ul className="awards">
             {player.awards.map((a) => (
               <li key={a.trophy}>
-                <Trophy name={a.trophy} className="trophy-img" />
-                <span>
-                  {a.trophy} <span className="mono">{a.seasons.map(fmtSeason).sort().join(', ')}</span>
-                </span>
+                <Trophy
+                  name={a.trophy}
+                  label={`${a.trophy} · ${a.seasons.map(fmtSeason).sort().join(', ')}`}
+                  className="trophy-img"
+                />
+                <span>{a.trophy}</span>
+                {a.seasons.length > 1 && <span className="count">×{a.seasons.length}</span>}
               </li>
             ))}
           </ul>

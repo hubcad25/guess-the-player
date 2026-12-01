@@ -501,8 +501,11 @@ main {
   gap: 6px;
 }
 
-.awards .mono {
-  color: var(--ink-soft);
+.awards .count {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--accent);
 }
 
 /* Champ masqué */
