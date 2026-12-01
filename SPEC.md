@@ -102,7 +102,8 @@
   - Notoriété = 0,5 × vues réelles + 0,5 × vues prédites ; 0,15 / 0,85 si l'article est un homonyme (titre « Nom_(ice_hockey,_born_…) », vues gonflées par l'autre) ; prédiction seule sans article. Difficulté = 100 × (1 − r^2,5), r = rang centile de la notoriété parmi les 8 823 joueurs : la majorité est poussée vers 100, seuls les joueurs vraiment connus ont un score bas (actif de 5 matchs ≈ 68).
   - Pourquoi pas une FA : 2 facteurs (volume : vues/matchs/production ; prestige : trophées/Temple/Top 100), et un seul facteur dégénère (cas de Heywood sur la production, r = 0,95 avec les matchs).
   - Récence : log(1 + années) choisi (R² 0,602, racine 0,608, linéaire 0,565).
-- **UI** : on n'affiche pas le score, seulement le niveau : Easy (0-25), Medium (25-55), Hard (55-85), Impossible (85-100). Seuils dans `app/src/levels.js` et `pipeline/daily.py`. Affiché sur la page Challenge et la page joueur.
+  - Oubli des fans en plus : au-delà de 15 ans sans jouer, notoriété − 1,5 × (log(1 + années) − log 16), sauf Temple / Top 100. Les vues sous-estiment l'oubli des bons joueurs anciens (ex. Al Secord 52 → 73, Lecavalier et Orr inchangés).
+- **UI** : on n'affiche pas le score, seulement le niveau : Easy (0-25), Medium (25-50), Hard (50-85), Impossible (85-100), précédé de « Difficulty ». Seuils dans `app/src/levels.js` et `pipeline/daily.py`. Affiché sur la page Challenge et la page joueur.
 - **Couche perso : familiarité (V1.5, profil)** : un joueur passé par une équipe suivie pendant des saisons suivies devient plus facile, pondéré par les matchs joués avec cette équipe à ces années-là.
 - **Usage** :
   - Daily : 4 joueurs par jour, un par niveau, choisis sur la notoriété seule (scores comparables entre joueurs).

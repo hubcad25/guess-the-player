@@ -16,7 +16,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 OUT = DATA / "daily.json"
 AHEAD = 60  # jours générés à l'avance
 NO_REPEAT = 3 * 365 * 4
-LEVELS = {"easy": (0, 25), "medium": (25, 55), "hard": (55, 85), "impossible": (85, 101)}
+LEVELS = {"easy": (0, 25), "medium": (25, 50), "hard": (50, 85), "impossible": (85, 101)}
 
 
 def main():

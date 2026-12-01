@@ -4,5 +4,9 @@ import { levelOf } from './levels'
 export default function Difficulty({ value }) {
   if (value === undefined) return null
   const [key, label] = levelOf(value)
-  return <span className={`level level-${key}`}>{label}</span>
+  return (
+    <span className="difficulty-tag">
+      Difficulty <span className={`level level-${key}`}>{label}</span>
+    </span>
+  )
 }

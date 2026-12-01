@@ -152,6 +152,18 @@ main {
 }
 
 /* Niveaux : Easy, Medium, Hard, Impossible */
+.difficulty-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
 .level-easy { --lvl: #3d6a4c; }
 .level-medium { --lvl: #276a7c; }
 .level-hard { --lvl: #a0521d; }

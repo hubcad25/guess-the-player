@@ -11,7 +11,10 @@ Les vues Wikipédia servent de critère « connu du public » :
    Poids des vues : VIEWS_WEIGHT, ou HOMONYM_WEIGHT si l'article a un titre d'homonyme
    (ex. « Matt_Murray_(ice_hockey,_born_1998) ») : ses vues sont gonflées par les gens qui cherchent l'autre.
    Sans article : prédiction seule.
-3. Difficulté = 100 × (1 − r^SKEW), r = rang centile de la notoriété (1 = le plus connu).
+3. Oubli des fans : au-delà de FORGET_AFTER ans sans jouer, la notoriété baisse encore de
+   FORGET × (log(1 + années) − log(1 + FORGET_AFTER)). Les membres du Temple et du Top 100 en sont exemptés.
+   Les vues Wikipédia sous-estiment cet oubli (ex. bons joueurs des années 80 comme Al Secord).
+4. Difficulté = 100 × (1 − r^SKEW), r = rang centile de la notoriété (1 = le plus connu).
    SKEW > 1 pousse la majorité vers 100 : seuls les joueurs vraiment connus ont un score bas.
 """
 import datetime
@@ -24,6 +27,8 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 VIEWS_WEIGHT = 0.5
 HOMONYM_WEIGHT = 0.15
 SKEW = 2.5
+FORGET = 1.5
+FORGET_AFTER = 15
 
 
 def rank_pct(values):
@@ -64,6 +69,8 @@ def main():
     homonym = np.array(["_(" in views.get(str(p["id"]), {}).get("article", "") for p in index])
     weight = np.where(homonym, HOMONYM_WEIGHT, VIEWS_WEIGHT) * has_article
     notoriety = weight * log_views + (1 - weight) * predicted
+    legend = np.array([p["inHHOF"] or p["inTop100AllTime"] for p in index])
+    notoriety -= FORGET * np.clip(np.log1p(years) - np.log1p(FORGET_AFTER), 0, None) * ~legend
     difficulty = np.round(100 * (1 - rank_pct(notoriety) ** SKEW)).astype(int)
 
     for p, d in zip(index, difficulty):
