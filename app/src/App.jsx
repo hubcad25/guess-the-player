@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import { AssetsContext, loadAssets } from './assets'
 import ChallengePage from './ChallengePage'
-import { ChallengePlayPage, ComingSoon, PlayPage } from './pages'
+import { ChallengePlayPage, ComingSoon, PlayerPage, PlayPage } from './pages'
+import PlayerSearch from './PlayerSearch'
 
 const NAV = [
   ['/play', 'Play'],
@@ -10,6 +11,15 @@ const NAV = [
   ['/challenge', 'Challenge'],
   ['/profile', 'Profile'],
 ]
+
+function HeaderSearch({ index }) {
+  const navigate = useNavigate()
+  return (
+    <div className="header-search">
+      <PlayerSearch index={index} onPick={(p) => navigate(`/player/${p.id}`)} placeholder="Search a player" />
+    </div>
+  )
+}
 
 export default function App() {
   const [index, setIndex] = useState(null)
@@ -34,6 +44,7 @@ export default function App() {
               </NavLink>
             ))}
           </nav>
+          {index && <HeaderSearch index={index} />}
         </header>
 
         <main>
@@ -45,6 +56,7 @@ export default function App() {
               <Route path="/play" element={<PlayPage index={index} />} />
               <Route path="/c/:code" element={<ChallengePlayPage index={index} />} />
               <Route path="/challenge" element={<ChallengePage index={index} />} />
+              <Route path="/player/:id" element={<PlayerPage />} />
               <Route
                 path="/daily"
                 element={<ComingSoon title="Daily">Same player for everyone, every day. Compare your score with other players.</ComingSoon>}

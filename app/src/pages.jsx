@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import Card from './Card'
 import Game from './Game'
 import { decodeChallenge } from './challengeCode'
 
@@ -38,6 +39,34 @@ export function ChallengePlayPage({ index }) {
       onNext={() => navigate('/play')}
       nextLabel="Play random players"
     />
+  )
+}
+
+// Fiche complète d'un joueur (trouvé par la recherche), nom visible.
+export function PlayerPage() {
+  const { id } = useParams()
+  const [player, setPlayer] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch(`/data/players/${id}.json`)
+      .then((r) => (r.ok ? r.json() : false))
+      .then((p) => !cancelled && setPlayer(p))
+    return () => {
+      cancelled = true
+    }
+  }, [id])
+
+  if (player === null) return <p className="loading">Loading…</p>
+  if (!player) return <ComingSoon title="Player not found">No player with this ID.</ComingSoon>
+
+  return (
+    <div className="player-page">
+      <Card player={player} revealed hidden={new Set()} />
+      <Link className="button" to={`/challenge?player=${player.id}`}>
+        Challenge a friend with this player
+      </Link>
+    </div>
   )
 }
 

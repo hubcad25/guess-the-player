@@ -79,6 +79,38 @@ main {
   border-bottom-color: var(--accent);
 }
 
+.header-search {
+  flex: 1;
+  min-width: 200px;
+  max-width: 340px;
+  margin-left: auto;
+  padding-bottom: 8px;
+}
+
+.header-search input {
+  width: 100%;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+
+.player-page .button {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 18px;
+  background: var(--ink);
+  color: var(--card);
+  text-decoration: none;
+}
+
+.player-page .button:hover {
+  background: var(--accent);
+}
+
 /* Pages simples */
 .page {
   max-width: 640px;

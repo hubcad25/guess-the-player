@@ -1,43 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { FIELDS } from './Card'
 import { encodeChallenge } from './challengeCode'
-import { fmtSeason } from './format'
-import { norm } from './GuessInput'
-
-const MAX = 10
-
-const years = (p) =>
-  p.firstSeason ? `${fmtSeason(p.firstSeason).slice(0, 4)}–${fmtSeason(p.lastSeason).slice(0, 4)}` : ''
-
-const meta = (p) => `${p.position} · ${years(p)} · ${p.nhlGP} GP`
+import PlayerSearch, { playerMeta } from './PlayerSearch'
 
 // Page « Challenge » : chercher un joueur, choisir ce qu'on cache, copier le lien.
+// `?player=<id>` présélectionne le joueur (depuis sa page).
 export default function ChallengePage({ index }) {
-  const [query, setQuery] = useState('')
-  const [active, setActive] = useState(-1)
-  const [picked, setPicked] = useState(null)
+  const [params] = useSearchParams()
+  const [picked, setPicked] = useState(() => index.find((p) => p.id === Number(params.get('player'))) ?? null)
   const [hiddenFields, setHiddenFields] = useState(new Set())
   const [copied, setCopied] = useState(false)
-
-  const matches = useMemo(() => {
-    const q = norm(query)
-    if (q.length < 2) return []
-    return index.filter((p) => norm(p.name).includes(q)).slice(0, MAX)
-  }, [index, query])
-
-  const onKeyDown = (e) => {
-    if (!matches.length) return
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setActive((a) => (a + 1) % matches.length)
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setActive((a) => (a <= 0 ? matches.length - 1 : a - 1))
-    } else if (e.key === 'Enter' && active >= 0) {
-      e.preventDefault()
-      setPicked(matches[active])
-    }
-  }
 
   const toggle = (key) => {
     setHiddenFields((v) => {
@@ -63,37 +36,12 @@ export default function ChallengePage({ index }) {
       {!picked ? (
         <>
           <label htmlFor="challenge-search" className="field-label">Pick a player</label>
-          <div className="search">
-            <input
-              id="challenge-search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setActive(-1)
-              }}
-              onKeyDown={onKeyDown}
-              placeholder="Search by name"
-              autoComplete="off"
-              autoFocus
-            />
-            {matches.length > 0 && (
-              <ul className="challenge-results">
-                {matches.map((p, i) => (
-                  <li key={p.id}>
-                    <button type="button" className={i === active ? 'active' : ''} onClick={() => setPicked(p)}>
-                      <span>{p.name}</span>
-                      <span className="meta">{meta(p)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <PlayerSearch id="challenge-search" index={index} onPick={setPicked} autoFocus />
         </>
       ) : (
         <>
           <p className="picked">
-            {picked.name} <span className="meta">{meta(picked)}</span>
+            {picked.name} <span className="meta">{playerMeta(picked)}</span>
           </p>
 
           <p className="field-label">Hide from your friend</p>

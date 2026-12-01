@@ -84,6 +84,7 @@
   - `/challenge` : chercher un joueur et créer un lien.
   - `/profile` : profil (page « Coming soon » pour l'instant).
 - `/c/<code>` : jouer un challenge reçu.
+- **Recherche** dans l'en-tête (clavier ↑ ↓ Entrée) → `/player/<id>` : fiche complète avec le nom, et bouton « Challenge a friend with this player » (`/challenge?player=<id>`).
 - **Hébergement** : site statique avec routes côté client → prévoir un fallback vers `index.html` (ex. `404.html` sur GitHub Pages).
 
 ## App (hors pipeline)
