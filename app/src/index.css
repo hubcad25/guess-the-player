@@ -314,7 +314,8 @@ button.unlock:hover {
   text-align: left;
 }
 
-.challenge-results button:hover {
+.challenge-results button:hover,
+.challenge-results button.active {
   background: var(--ink);
   color: var(--card);
 }
@@ -328,7 +329,8 @@ button.unlock:hover {
   color: var(--ink-soft);
 }
 
-.challenge-results button:hover .meta {
+.challenge-results button:hover .meta,
+.challenge-results button.active .meta {
   color: var(--card);
 }
 

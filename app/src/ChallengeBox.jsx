@@ -12,6 +12,7 @@ const years = (p) =>
 export default function ChallengeBox({ index }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [active, setActive] = useState(-1)
   const [picked, setPicked] = useState(null)
   const [visible, setVisible] = useState(new Set())
   const [copied, setCopied] = useState(false)
@@ -21,6 +22,20 @@ export default function ChallengeBox({ index }) {
     if (q.length < 2) return []
     return index.filter((p) => norm(p.name).includes(q)).slice(0, MAX)
   }, [index, query])
+
+  const onKeyDown = (e) => {
+    if (!matches.length) return
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActive((a) => (a + 1) % matches.length)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActive((a) => (a <= 0 ? matches.length - 1 : a - 1))
+    } else if (e.key === 'Enter' && active >= 0) {
+      e.preventDefault()
+      setPicked(matches[active])
+    }
+  }
 
   const toggle = (key) =>
     setVisible((v) => {
@@ -60,16 +75,20 @@ export default function ChallengeBox({ index }) {
           <input
             id="challenge-search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setActive(-1)
+            }}
+            onKeyDown={onKeyDown}
             placeholder="Search by name"
             autoComplete="off"
             autoFocus
           />
           {matches.length > 0 && (
             <ul className="challenge-results">
-              {matches.map((p) => (
+              {matches.map((p, i) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => setPicked(p)}>
+                  <button type="button" className={i === active ? 'active' : ''} onClick={() => setPicked(p)}>
                     <span>{p.name}</span>
                     <span className="meta">{p.position} · {years(p)}</span>
                   </button>
