@@ -8,6 +8,14 @@
   --accent: #a3392b;
   --row-alt: #ece2c9;
   --row-group: #e4d6b4;
+  /* Familles de ligues */
+  --lg-nhl: var(--ink);
+  --lg-major: #7b5a1e;
+  --lg-minor: #3d6a4c;
+  --lg-junior: #a0521d;
+  --lg-college: #5d4784;
+  --lg-europe: #276a7c;
+  --lg-other: #7d7868;
   --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
@@ -360,6 +368,32 @@ main {
 
 .trophy-img {
   height: 40px;
+}
+
+/* Familles de ligues : sigle coloré avec un trait de couleur */
+.league {
+  display: inline-block;
+  border-left: 3px solid currentColor;
+  padding-left: 6px;
+  font-weight: 600;
+}
+
+.lg-nhl { color: var(--lg-nhl); }
+.lg-major { color: var(--lg-major); }
+.lg-minor { color: var(--lg-minor); }
+.lg-junior { color: var(--lg-junior); }
+.lg-college { color: var(--lg-college); }
+.lg-europe { color: var(--lg-europe); }
+.lg-other { color: var(--lg-other); }
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12px;
 }
 
 /* Joueur échangé : une cellule de saison fusionnée sur ses équipes + la ligne de total, bloc teinté */

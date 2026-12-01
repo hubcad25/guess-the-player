@@ -112,6 +112,7 @@
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.
 - **Échanges en cours de saison** : cellule de saison fusionnée sur les équipes de la même saison et ligue, bloc teinté, puis une ligne « Total · N teams ».
   - Gardiens : la moyenne et le % d'arrêts du total exigent buts accordés, tirs reçus et temps de jeu par équipe (`goalsAgainst`, `shotsAgainst`, `timeOnIce`), maintenant gardés par `scrape.py`. **À faire après le scrape complet : re-scraper les ~900 gardiens** (`--force`, ~15 min).
+- **Familles de ligues** (couleur + légende sous le tableau) : NHL, Major pro (WHA, NHA, PCHA), Minor pro, Major junior, College, Europe, Junior / amateur. Première version par règles dans `app/src/leagues.js` (sigles ambigus selon l'époque : WHL, WCHL, NAHL, AHA) ; à remplacer par la table de normalisation.
 - Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
 
 ## Ordre de réalisation

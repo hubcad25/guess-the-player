@@ -1,4 +1,5 @@
 import { useAssets } from './assets'
+import { FAMILIES, leagueFamily } from './leagues'
 import Trophy from './Trophy'
 import { displayRows, fmtNum, fmtSeason, nhlTotals, seasonRows } from './format'
 
@@ -51,6 +52,7 @@ export default function StatsTable({ player }) {
   const totals = nhlTotals(rows, sumKeys)
   const lines = displayRows(rows, sumKeys)
   const rowTrophies = trophiesByRow(lines, player.awards)
+  const families = Object.keys(FAMILIES).filter((f) => rows.some((r) => leagueFamily(r.league, r.season) === f))
 
   return (
     <div className="table-wrap">
@@ -103,7 +105,9 @@ export default function StatsTable({ player }) {
                   ))}
                 </span>
               </td>
-              <td className="left">{kind === 'total' ? '' : r.league}</td>
+              <td className="left">
+                {kind === 'row' && <span className={`league lg-${leagueFamily(r.league, r.season)}`}>{r.league}</span>}
+              </td>
               <Cells stats={r.regular} cols={regCols} />
               {poCols.map(([k, , digits], j) => (
                 <td key={k} className={`num${j === 0 ? ' po-start' : ''}`}>
@@ -129,6 +133,13 @@ export default function StatsTable({ player }) {
           </tfoot>
         )}
       </table>
+      <ul className="legend">
+        {families.map((f) => (
+          <li key={f} className={`league lg-${f}`}>
+            {FAMILIES[f]}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
