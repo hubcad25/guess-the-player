@@ -51,8 +51,24 @@ export function seasonRows(seasons) {
   return rows
 }
 
-const sumStats = (list, keys) =>
-  list.length ? Object.fromEntries(keys.map((k) => [k, list.reduce((a, s) => a + (s[k] ?? 0), 0)])) : null
+const minutes = (toi) => {
+  const [m, s] = String(toi ?? '').split(':').map(Number)
+  return m + (s || 0) / 60
+}
+
+// Somme des stats ; pour les gardiens, moyenne et % d'arrêts recalculés si les données brutes existent.
+const sumStats = (list, keys) => {
+  if (!list.length) return null
+  const total = Object.fromEntries(keys.map((k) => [k, list.reduce((a, s) => a + (s[k] ?? 0), 0)]))
+  if (list.every((s) => s.goalsAgainst !== undefined && s.shotsAgainst && s.timeOnIce)) {
+    const ga = list.reduce((a, s) => a + s.goalsAgainst, 0)
+    const sa = list.reduce((a, s) => a + s.shotsAgainst, 0)
+    const min = list.reduce((a, s) => a + minutes(s.timeOnIce), 0)
+    total.goalsAgainstAvg = min ? (ga * 60) / min : undefined
+    total.savePctg = 1 - ga / sa
+  }
+  return total
+}
 
 // Lignes affichées : les équipes d'une même saison et d'une même ligue sont regroupées,
 // suivies d'une ligne de total quand il y en a plusieurs (joueur échangé en cours de saison).
@@ -66,14 +82,14 @@ export function displayRows(rows, keys) {
     const leagues = [...new Set(same.map((r) => r.league))]
     for (const league of leagues) {
       const group = same.filter((r) => r.league === league)
-      group.forEach((row, j) => out.push({ kind: 'row', row, first: j === 0, multi: group.length > 1 }))
+      group.forEach((row, j) => out.push({ kind: 'row', row, first: j === 0, multi: group.length > 1, span: group.length + 1 }))
       if (group.length > 1)
         out.push({
           kind: 'total',
           row: {
             season,
             league,
-            team: `${group.length} teams`,
+            team: `Total · ${group.length} teams`,
             regular: sumStats(group.map((r) => r.regular).filter(Boolean), keys),
             playoffs: sumStats(group.map((r) => r.playoffs).filter(Boolean), keys),
           },

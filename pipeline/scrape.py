@@ -17,7 +17,10 @@ DELAY = 1.0  # secondes entre requêtes
 MAX_RETRIES = 6
 
 SKATER_STATS = ["gamesPlayed", "goals", "assists", "points", "plusMinus", "pim"]
-GOALIE_STATS = ["gamesPlayed", "wins", "losses", "otLosses", "ties", "goalsAgainstAvg", "savePctg", "shutouts"]
+GOALIE_STATS = [
+    "gamesPlayed", "wins", "losses", "otLosses", "ties", "goalsAgainstAvg", "savePctg", "shutouts",
+    "goalsAgainst", "shotsAgainst", "timeOnIce",  # pour recalculer moyenne et % d'arrêts sur plusieurs équipes
+]
 
 
 def fetch(pid):

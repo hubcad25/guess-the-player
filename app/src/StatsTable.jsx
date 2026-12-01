@@ -74,14 +74,22 @@ export default function StatsTable({ player }) {
           </tr>
         </thead>
         <tbody>
-          {lines.map(({ kind, row: r, first, multi }, i) => (
+          {lines.map(({ kind, row: r, first, multi, span }, i) => (
             <tr
               key={i}
               className={[r.league === 'NHL' ? 'nhl' : 'other', kind === 'total' && 'subtotal', multi && 'traded']
                 .filter(Boolean)
                 .join(' ')}
             >
-              <td className="left">{kind === 'row' && (first || !multi) ? fmtSeason(r.season) : ''}</td>
+              {!multi ? (
+                kind === 'row' && <td className="left">{fmtSeason(r.season)}</td>
+              ) : (
+                first && (
+                  <td className="left season-merged" rowSpan={span}>
+                    {fmtSeason(r.season)}
+                  </td>
+                )
+              )}
               <td className="left team">
                 <span className="team-cell">
                   {kind === 'row' && r.league === 'NHL' && logos[r.season]?.[r.team] ? (

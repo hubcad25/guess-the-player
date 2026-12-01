@@ -110,7 +110,8 @@
 - **Classement** : exige un backend (le reste du site est statique). Options gratuites : Supabase, Firebase ou Cloudflare Workers + D1.
 - Identité : pseudo anonyme sans compte, au moins au début.
 - **Anti-triche** : la fiche du joueur contient son nom, donc visible dans le navigateur. Pour un classement crédible, il faut valider la réponse côté serveur et ne pas envoyer le nom au client avant la fin.
-- **Échanges en cours de saison** : les équipes d'une même saison et ligue sont regroupées (filet à gauche), suivies d'une ligne « N teams » avec le total.
+- **Échanges en cours de saison** : cellule de saison fusionnée sur les équipes de la même saison et ligue, bloc teinté, puis une ligne « Total · N teams ».
+  - Gardiens : la moyenne et le % d'arrêts du total exigent buts accordés, tirs reçus et temps de jeu par équipe (`goalsAgainst`, `shotsAgainst`, `timeOnIce`), maintenant gardés par `scrape.py`. **À faire après le scrape complet : re-scraper les ~900 gardiens** (`--force`, ~15 min).
 - Logo de l'équipe à l'époque devant chaque saison LNH. Trophées (images) sur la ligne de la saison où ils ont été gagnés, visibles pendant la partie ; aussi dans l'en-tête après la révélation.
 
 ## Ordre de réalisation
