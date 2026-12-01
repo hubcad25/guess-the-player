@@ -388,6 +388,13 @@ main {
 .lg-europe { --lg: var(--lg-europe); }
 .lg-other { --lg: var(--lg-other); }
 
+/* Coupe Memorial : séries supplémentaires sous la saison junior */
+.stats tr.cup td {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 12px;
+}
+
 /* Joueur échangé : saison écrite une fois, ligne de total discrète */
 .stats td.season-merged {
   vertical-align: top;

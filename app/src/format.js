@@ -33,12 +33,20 @@ const INTERNATIONAL = new Set([
   'WCup', 'WEC-A', 'WEC-B', 'WHC-17', 'WJ18-A', 'WJ18-B', 'WJC-18', 'WJC-20', 'WJC-A', 'WJC-B',
 ])
 
+const MEMORIAL_CUP = new Set(['M-Cup', 'Memorial Cup'])
+
 // Fusionne saison régulière et séries sur une même ligne (saison + ligue + équipe).
+// La Coupe Memorial est rattachée à la saison junior de la même équipe, comme séries supplémentaires.
 export function seasonRows(seasons) {
   const rows = []
   const byKey = new Map()
+  const cups = []
   for (const s of seasons) {
     if (INTERNATIONAL.has(s.league)) continue
+    if (MEMORIAL_CUP.has(s.league)) {
+      cups.push(s)
+      continue
+    }
     const key = `${s.season}|${s.league}|${s.team}`
     let row = byKey.get(key)
     if (!row) {
@@ -48,6 +56,13 @@ export function seasonRows(seasons) {
     }
     row[s.gameType] = s
   }
+  for (const c of cups) {
+    const host = rows.find((r) => r.season === c.season && r.team === c.team)
+    // Les stats de la Coupe sont parfois en double (régulière et séries) : on garde les séries.
+    if (host) host.memorialCup = c.gameType === 'playoffs' || !host.memorialCup ? c : host.memorialCup
+    else rows.push({ season: c.season, league: c.league, team: c.team, regular: null, playoffs: c })
+  }
+  rows.sort((a, b) => a.season - b.season)
   return rows
 }
 
@@ -82,10 +97,21 @@ export function displayRows(rows, keys) {
     const leagues = [...new Set(same.map((r) => r.league))]
     for (const league of leagues) {
       const group = same.filter((r) => r.league === league)
-      group.forEach((row, j) => out.push({ kind: 'row', row, first: j === 0, multi: group.length > 1, span: group.length + 1 }))
-      if (group.length > 1)
+      const multi = group.length > 1
+      const span = group.length + group.filter((r) => r.memorialCup).length + 1
+      group.forEach((row, j) => {
+        out.push({ kind: 'row', row, first: j === 0, multi, span })
+        if (row.memorialCup)
+          out.push({
+            kind: 'cup',
+            multi,
+            row: { season, league, team: 'Memorial Cup', regular: null, playoffs: row.memorialCup },
+          })
+      })
+      if (multi)
         out.push({
           kind: 'total',
+          multi,
           row: {
             season,
             league,
