@@ -71,7 +71,6 @@ export default function App() {
     <main>
       <header className="site-head">
         <h1>Name That Player</h1>
-        <p>One career, all the stats, no name.</p>
       </header>
 
       {!player ? (
@@ -85,10 +84,8 @@ export default function App() {
               <div className="verdict">
                 <p className={result}>
                   {result === 'won'
-                    ? misses.length
-                      ? `Got it after ${misses.length} ${misses.length > 1 ? 'misses' : 'miss'}`
-                      : 'Got it on the first try'
-                    : `It was ${player.firstName} ${player.lastName}`}
+                    ? `Correct · ${misses.length + 1} ${misses.length ? 'guesses' : 'guess'}`
+                    : `${player.firstName} ${player.lastName}`}
                 </p>
                 <div className="buttons">
                   <button type="button" onClick={next}>Next player</button>
@@ -105,7 +102,7 @@ export default function App() {
                   <button type="submit">Guess</button>
                 </div>
                 <button type="button" className="link" onClick={() => reveal('lost')}>
-                  Give up and reveal
+                  Give up
                 </button>
               </form>
             )}
