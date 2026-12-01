@@ -15,6 +15,7 @@ export default function App() {
   const [misses, setMisses] = useState([])
   const [result, setResult] = useState(null) // null | 'won' | 'lost'
   const [showBack, setShowBack] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     fetch('/data/index.json')
@@ -36,24 +37,18 @@ export default function App() {
 
   const names = useMemo(() => (index ? [...new Set(index.map((p) => p.name))].sort() : []), [index])
 
+  const reveal = (outcome) => {
+    setResult(outcome)
+    setShowBack(true)
+    scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const submit = (e) => {
     e.preventDefault()
     if (!guess.trim() || result) return
-    const answer = `${player.firstName} ${player.lastName}`
-    if (norm(guess) === norm(answer)) {
-      setResult('won')
-      setShowBack(true)
-      scrollTo({ top: 0, behavior: 'smooth' })
-    } else {
-      setMisses((m) => [...m, guess.trim()])
-    }
+    if (norm(guess) === norm(`${player.firstName} ${player.lastName}`)) reveal('won')
+    else setMisses((m) => [...m, guess.trim()])
     setGuess('')
-  }
-
-  const giveUp = () => {
-    setResult('lost')
-    setShowBack(true)
-    scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const next = () => {
@@ -62,47 +57,59 @@ export default function App() {
     setResult(null)
     setShowBack(false)
     setGuess('')
+    setCopied(false)
     history.replaceState(null, '', location.pathname)
+  }
+
+  const challenge = async () => {
+    await navigator.clipboard.writeText(`${location.origin}${location.pathname}?p=${player.id}`)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
   }
 
   return (
     <main>
       <header className="site-head">
-        <h1>Qui est-ce&nbsp;?</h1>
-        <p>Une carrière, des stats, aucun nom. Trouve le joueur.</p>
+        <h1>Name That Player</h1>
+        <p>One career, all the stats, no name.</p>
       </header>
 
       {!player ? (
-        <p className="loading">Chargement…</p>
+        <p className="loading">Loading…</p>
       ) : (
-        <>
+        <div className="layout">
           <Card player={player} revealed={showBack} />
 
-          <section className="controls">
+          <aside className="panel">
             {result ? (
               <div className="verdict">
                 <p className={result}>
                   {result === 'won'
-                    ? `Trouvé${misses.length ? ` après ${misses.length} essai${misses.length > 1 ? 's' : ''} raté${misses.length > 1 ? 's' : ''}` : ' du premier coup'}.`
-                    : `C'était ${player.firstName} ${player.lastName}.`}
+                    ? misses.length
+                      ? `Got it after ${misses.length} ${misses.length > 1 ? 'misses' : 'miss'}`
+                      : 'Got it on the first try'
+                    : `It was ${player.firstName} ${player.lastName}`}
                 </p>
                 <div className="buttons">
+                  <button type="button" onClick={next}>Next player</button>
                   <button type="button" className="ghost" onClick={() => setShowBack((b) => !b)}>
-                    {showBack ? 'Voir la carrière' : 'Voir la carte'}
+                    {showBack ? 'Show career' : 'Show card'}
                   </button>
-                  <button type="button" onClick={next}>Joueur suivant</button>
                 </div>
               </div>
             ) : (
               <form onSubmit={submit}>
-                <label htmlFor="guess">Ta réponse</label>
+                <label htmlFor="guess">Your guess</label>
                 <div className="row">
                   <GuessInput names={names} value={guess} onChange={setGuess} />
-                  <button type="submit">Deviner</button>
+                  <button type="submit">Guess</button>
                 </div>
-                <button type="button" className="link" onClick={giveUp}>Abandonner et révéler</button>
+                <button type="button" className="link" onClick={() => reveal('lost')}>
+                  Give up and reveal
+                </button>
               </form>
             )}
+
             {misses.length > 0 && (
               <ul className="misses">
                 {misses.map((m, i) => (
@@ -110,8 +117,12 @@ export default function App() {
                 ))}
               </ul>
             )}
-          </section>
-        </>
+
+            <button type="button" className="ghost challenge" onClick={challenge}>
+              {copied ? 'Link copied' : 'Challenge a friend'}
+            </button>
+          </aside>
+        </div>
       )}
     </main>
   )

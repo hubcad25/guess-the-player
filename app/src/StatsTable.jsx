@@ -1,21 +1,21 @@
 import { fmtNum, fmtSeason, nhlTotals, seasonRows } from './format'
 
 const SKATER = [
-  ['gamesPlayed', 'PJ'],
-  ['goals', 'B'],
+  ['gamesPlayed', 'GP'],
+  ['goals', 'G'],
   ['assists', 'A'],
   ['points', 'PTS'],
-  ['pim', 'PUN'],
+  ['pim', 'PIM'],
 ]
 const SKATER_EXTRA = [['plusMinus', '+/-']]
 
 const GOALIE = [
-  ['gamesPlayed', 'PJ'],
-  ['wins', 'V'],
-  ['losses', 'D'],
-  ['goalsAgainstAvg', 'MOY', 2],
-  ['savePctg', '%ARR', 3],
-  ['shutouts', 'BL'],
+  ['gamesPlayed', 'GP'],
+  ['wins', 'W'],
+  ['losses', 'L'],
+  ['goalsAgainstAvg', 'GAA', 2],
+  ['savePctg', 'SV%', 3],
+  ['shutouts', 'SO'],
 ]
 
 function Cells({ stats, cols }) {
@@ -40,13 +40,13 @@ export default function StatsTable({ player }) {
         <thead>
           <tr className="group">
             <th colSpan={3}></th>
-            <th colSpan={regCols.length}>Saison régulière</th>
-            <th colSpan={poCols.length} className="po-start">Séries</th>
+            <th colSpan={regCols.length}>Regular Season</th>
+            <th colSpan={poCols.length} className="po-start">Playoffs</th>
           </tr>
           <tr>
-            <th className="left">Saison</th>
-            <th className="left">Équipe</th>
-            <th className="left">Ligue</th>
+            <th className="left">Season</th>
+            <th className="left">Team</th>
+            <th className="left">League</th>
             {regCols.map(([k, label]) => (
               <th key={k}>{label}</th>
             ))}
@@ -73,7 +73,7 @@ export default function StatsTable({ player }) {
         {totals.regular && (
           <tfoot>
             <tr>
-              <td className="left" colSpan={3}>Totaux LNH</td>
+              <td className="left" colSpan={3}>NHL Totals</td>
               {regCols.map(([k]) => (
                 <td key={k} className="num">{totals.regular[k] ?? ''}</td>
               ))}

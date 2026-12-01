@@ -5,11 +5,11 @@ function Bio({ player }) {
   const born = [player.birthCity, player.birthStateProvince, player.birthCountry].filter(Boolean).join(', ')
   const items = [
     ['Position', fmtPosition(player.position)],
-    [player.position === 'G' ? 'Attrape' : 'Tir', player.shootsCatches === 'L' ? 'Gauche' : 'Droite'],
-    ['Taille', fmtHeight(player.heightCm, player.heightIn)],
-    ['Poids', fmtWeight(player.weightKg, player.weightLb)],
-    ['Naissance', `${player.birthDate ?? '—'} · ${born}`],
-    ['Repêchage', fmtDraft(player.draft)],
+    [player.position === 'G' ? 'Catches' : 'Shoots', player.shootsCatches === 'L' ? 'Left' : 'Right'],
+    ['Height', fmtHeight(player.heightCm, player.heightIn)],
+    ['Weight', fmtWeight(player.weightKg, player.weightLb)],
+    ['Born', `${player.birthDate ?? '—'} · ${born}`],
+    ['Draft', fmtDraft(player.draft)],
   ]
   return (
     <dl className="bio">
@@ -36,7 +36,7 @@ function Back({ player }) {
         <h2 className="name">{name}</h2>
         {(player.inHHOF || player.inTop100AllTime) && (
           <p className="honours">
-            {[player.inHHOF && 'Temple de la renommée', player.inTop100AllTime && '100 plus grands de la LNH']
+            {[player.inHHOF && 'Hockey Hall of Fame', player.inTop100AllTime && 'NHL Top 100 All-Time']
               .filter(Boolean)
               .join(' · ')}
           </p>
@@ -66,7 +66,7 @@ export default function Card({ player, revealed }) {
       ) : (
         <div className="face front" key="front">
           <header className="card-head">
-            <span className="mystery">Joueur mystère</span>
+            <span className="mystery">Mystery Player</span>
           </header>
           <Bio player={player} />
           <StatsTable player={player} />

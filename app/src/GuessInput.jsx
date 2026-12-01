@@ -57,7 +57,7 @@ export default function GuessInput({ names, value, onChange, onSubmit }) {
         }}
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
-        placeholder="Prénom Nom"
+        placeholder="First Last"
         autoComplete="off"
         role="combobox"
         aria-expanded={open && matches.length > 0}

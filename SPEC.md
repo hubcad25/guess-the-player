@@ -54,6 +54,9 @@
 - **Mise en page** : cadre de carte, bloc bio en haut (taille, poids, tir, repêchage, naissance). Saisons LNH en gras, autres ligues en encre plus pâle.
 - **Révélation** : la carte se retourne et montre la photo, le nom et les trophées.
 - À éviter : dégradés, emojis, cartes arrondies avec ombre, Inter partout.
+- **Langue** : toute l'interface est en anglais (trophées inclus).
+- **Panneau de réponse** toujours accessible : colonne fixe à droite sur grand écran, barre fixée en bas sur mobile.
+- **Tournois internationaux** (Mondiaux, JO, Mondial junior, etc.) retirés du tableau : ils révèlent le pays.
 
 ## Publicité (Google AdSense)
 - Petites pubs, placées hors de la carte pour ne pas gêner le jeu.
@@ -66,6 +69,7 @@
 - Modes de jeu et difficulté = fonctions qui filtrent l'index au moment de jouer.
 - Aucune règle de difficulté figée dans les données.
 - **Challenge entre amis** : chercher un joueur, puis partager un lien qui ouvre sa fiche à deviner.
+  - Fait : bouton « Challenge a friend » qui copie le lien `?p=<id>` du joueur en cours. Reste : la recherche d'un joueur précis.
 - Plus tard : afficher les trophées sur leur saison.
 
 ## Ordre de réalisation
