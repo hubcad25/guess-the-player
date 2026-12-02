@@ -31,6 +31,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Dépendances Python (difficulty.py)
+        run: pip install numpy scipy
+
       - name: Mettre à jour les fiches et l'index
         run: python pipeline/update.py
 

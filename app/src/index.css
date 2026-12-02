@@ -1080,3 +1080,36 @@ button.link:hover {
     font-size: 36px;
   }
 }
+
+.label-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.label-buttons .predicted {
+  outline: 3px solid var(--ink);
+  font-weight: 700;
+}
+
+.label-grid {
+  margin: 0 0 16px;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+.label-grid th,
+.label-grid td {
+  padding: 2px 6px;
+  text-align: center;
+}
+
+.label-grid tbody th,
+.label-grid tfoot td {
+  text-align: left;
+}
+
+.label-grid .level {
+  font-size: 12px;
+  padding: 0 6px;
+}

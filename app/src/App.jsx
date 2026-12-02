@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import { AssetsContext, loadAssets } from './assets'
 import ChallengePage from './ChallengePage'
+import LabelPage from './LabelPage'
 import { ChallengePlayPage, ComingSoon, DailyPage, PlayerPage } from './pages'
 import PlayerSearch from './PlayerSearch'
 
@@ -55,6 +56,7 @@ export default function App() {
               <Route path="/c/:code" element={<ChallengePlayPage index={index} />} />
               <Route path="/challenge" element={<ChallengePage index={index} />} />
               <Route path="/player/:id" element={<PlayerPage index={index} />} />
+              {import.meta.env.DEV && <Route path="/label" element={<LabelPage />} />}
               <Route path="/daily" element={<Navigate to="/" replace />} />
               <Route
                 path="/profile"
