@@ -6,7 +6,7 @@ Produit data/daily.json : {"2026-12-01": {"easy": 8470171, "medium": ..., "hard"
   passage, pour suivre le modèle de difficulté et les seuils actuels. Calendrier généré jusqu'à J+60.
 - Niveaux = tranches du score `difficulty` de l'index (mêmes seuils que l'app, app/src/levels.js).
 - Un joueur ne revient pas dans les 3 dernières années de calendrier.
-- Tirage déterministe (graine = date + niveau) : relancer le script donne le même calendrier.
+- Tirage déterministe (graine = SEED + date + niveau) : relancer le script donne le même calendrier.
 """
 import datetime
 import json
@@ -17,6 +17,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 OUT = DATA / "daily.json"
 AHEAD = 60  # jours générés à l'avance
 NO_REPEAT = 3 * 365 * 4
+SEED = 2  # à changer pour refaire tout le calendrier (ex. joueurs dévoilés)
 LEVELS = {"easy": (0, 17), "medium": (17, 50), "hard": (50, 84), "impossible": (84, 101)}
 
 
@@ -34,7 +35,7 @@ def main():
         calendar[key] = {}
         for level, (lo, hi) in LEVELS.items():
             pool = sorted(p["id"] for p in index if lo <= p["difficulty"] < hi and p["id"] not in recent)
-            pid = random.Random(f"{key}:{level}").choice(pool)
+            pid = random.Random(f"{SEED}:{key}:{level}").choice(pool)
             calendar[key][level] = pid
             recent.append(pid)
         added += 1
